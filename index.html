@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKSAN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                        oswald: ['Oswald', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: #000; color: #fff; overflow-x: hidden; }
+        ::selection { background: rgba(255,255,255,0.15); color: #fff; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+
+        /* PRELOADER */
+        .preloader {
+            position: fixed; inset: 0; z-index: 9999;
+            background: #000;
+            display: flex; align-items: center; justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        .preloader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+        .preloader-text {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(3rem, 12vw, 10rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            clip-path: inset(0 100% 0 0);
+            animation: revealText 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+        }
+        @keyframes revealText {
+            to { clip-path: inset(0 0 0 0); }
+        }
+
+        /* GRAIN */
+        .grain {
+            position: fixed; inset: -50%; width: 200%; height: 200%;
+            pointer-events: none; z-index: 9998; opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* IMAGE REVEAL */
+        .img-reveal {
+            position: relative; overflow: hidden;
+        }
+        .img-reveal::before {
+            content: ''; position: absolute; inset: 0;
+            background: #000; z-index: 2;
+            transform: scaleX(1); transform-origin: right;
+            transition: transform 1.4s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .img-reveal.visible::before {
+            transform: scaleX(0);
+        }
+        .img-reveal img {
+            transform: scale(1.3);
+            transition: transform 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .img-reveal.visible img {
+            transform: scale(1);
+        }
+
+        /* FADE UP */
+        .fade-up {
+            opacity: 0; transform: translateY(60px);
+            transition: opacity 1s ease, transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* HERO TITLE */
+        .hero-title {
+            font-size: clamp(5rem, 20vw, 18rem);
+            line-height: 0.8;
+            letter-spacing: -0.06em;
+            opacity: 0;
+            animation: heroIn 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1.8s forwards;
+        }
+        @keyframes heroIn {
+            from { opacity: 0; transform: translateY(80px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-sub {
+            opacity: 0;
+            animation: fadeUp 1s ease 2.4s forwards;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* MENU BUTTON */
+        .menu-btn {
+            width: 48px; height: 48px;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            gap: 6px; cursor: pointer;
+            position: relative; z-index: 60;
+        }
+        .menu-btn span {
+            display: block; height: 1px; background: #fff;
+            transition: all 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+            transform-origin: center;
+        }
+        .menu-btn .line1 { width: 24px; }
+        .menu-btn .line2 { width: 16px; }
+        .menu-btn.active .line1 { width: 24px; transform: rotate(45deg) translateY(3.5px); }
+        .menu-btn.active .line2 { width: 24px; transform: rotate(-45deg) translateY(-3.5px); }
+
+        /* FULLSCREEN MENU */
+        .fullscreen-menu {
+            position: fixed; inset: 0; z-index: 50;
+            background: #000;
+            display: flex; align-items: center; justify-content: center;
+            clip-path: circle(0% at calc(100% - 40px) 40px);
+            transition: clip-path 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .fullscreen-menu.open {
+            clip-path: circle(150% at calc(100% - 40px) 40px);
+        }
+        .menu-item {
+            opacity: 0; transform: translateX(-40px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .fullscreen-menu.open .menu-item:nth-child(1) { opacity: 1; transform: translateX(0); transition-delay: 0.3s; }
+        .fullscreen-menu.open .menu-item:nth-child(2) { opacity: 1; transform: translateX(0); transition-delay: 0.4s; }
+        .fullscreen-menu.open .menu-item:nth-child(3) { opacity: 1; transform: translateX(0); transition-delay: 0.5s; }
+        .fullscreen-menu.open .menu-item:nth-child(4) { opacity: 1; transform: translateX(0); transition-delay: 0.6s; }
+
+        /* GALLERY HOVER */
+        .gallery-img {
+            transition: filter 0.7s ease, transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .gallery-card:hover .gallery-img {
+            filter: brightness(1.15);
+            transform: scale(1.05);
+        }
+        .gallery-card::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 50%);
+            opacity: 0; transition: opacity 0.5s ease;
+        }
+        .gallery-card:hover::after { opacity: 1; }
+
+        /* HORIZONTAL SCROLL SECTION */
+        .horizontal-wrap {
+            display: flex; gap: 1rem;
+            overflow-x: auto; scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding: 0 1.5rem;
+        }
+        .horizontal-wrap::-webkit-scrollbar { display: none; }
+        .horizontal-wrap > * { scroll-snap-align: start; flex-shrink: 0; }
+
+        /* MARQUEE */
+        .marquee-inner {
+            display: flex; width: max-content;
+            animation: marquee 25s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* CURSOR DOT (desktop only) */
+        .cursor-dot {
+            width: 8px; height: 8px; background: #fff;
+            border-radius: 50%; position: fixed;
+            pointer-events: none; z-index: 9997;
+            mix-blend-mode: difference;
+            transition: transform 0.15s ease;
+        }
+        @media (max-width: 768px) { .cursor-dot { display: none; } }
+    </style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor-dot" id="cursor"></div>
+
+<!-- Grain -->
+<div class="grain"></div>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader">
+    <p class="preloader-text">AKSAN</p>
+</div>
+
+<!-- Fullscreen Menu -->
+<div class="fullscreen-menu" id="fsMenu">
+    <nav class="flex flex-col items-start gap-4 px-10">
+        <a href="#hero" class="menu-item font-oswald text-5xl md:text-7xl font-light tracking-tight text-neutral-500 hover:text-white transition-colors duration-300">Ana Sayfa</a>
+        <a href="#about" class="menu-item font-oswald text-5xl md:text-7xl font-light tracking-tight text-neutral-500 hover:text-white transition-colors duration-300">Hakkında</a>
+        <a href="#gallery" class="menu-item font-oswald text-5xl md:text-7xl font-light tracking-tight text-neutral-500 hover:text-white transition-colors duration-300">Galeri</a>
+        <a href="#contact" class="menu-item font-oswald text-5xl md:text-7xl font-light tracking-tight text-neutral-500 hover:text-white transition-colors duration-300">İletişim</a>
+    </nav>
+</div>
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 w-full z-[55] px-6 md:px-12 py-6 flex items-center justify-between">
+    <a href="#" class="font-oswald text-lg font-semibold tracking-tight">AKSAN</a>
+    <div class="menu-btn" id="menuBtn">
+        <span class="line1"></span>
+        <span class="line2"></span>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="relative h-screen flex items-end overflow-hidden">
+    <div class="absolute inset-0">
+        <img src="https://z-cdn-media.chatglm.cn/files/2d968b3d-c51a-4686-b7df-1c2a970eecac.jpeg?auth_key=1878290494-68fbb7e2b55145b1acbecb0041277df7-0-8592c97a4194ef144c021b5a34bda22b"
+             alt="AKSAN" class="w-full h-full object-cover opacity-50 grayscale">
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+    </div>
+    <div class="relative z-10 px-6 md:px-12 pb-12 md:pb-20 w-full">
+        <h1 class="hero-title font-oswald font-bold uppercase">AKSAN</h1>
+        <div class="hero-sub flex items-center gap-4 mt-6">
+            <span class="w-8 h-[1px] bg-white/40"></span>
+            <p class="text-[11px] tracking-[0.35em] uppercase text-neutral-400 font-light">Güngören · İstanbul</p>
+        </div>
+    </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="py-4 border-y border-white/5 overflow-hidden">
+    <div class="marquee-inner">
+        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-700 whitespace-nowrap mx-8">AKSAN</span>
+        <span class="text-neutral-800 mx-2">—</span>
+        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-700 whitespace-nowrap mx-8">GÜNGÖREN</span>
+        <span class="text-neutral-800 mx-2">—</span>
+        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-700 whitespace-nowrap mx-8">TÜRKÇE RAP</span>
+        <span class="text-neutral-800 mx-2">—</span>
+        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-700 whitespace-nowrap mx-8">SOKAK</span>
+        <span class="text-neutral-800 mx-2">—</span>
+        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-700 whitespace-nowrap mx-8">GHETTO</span>
+        <span class="text-neutral-800 mx-2">—</span>
+        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-700 whitespace-nowrap mx-8">AKSAN</span>
+        <span class="text-neutral-800 mx-2">—</span>
+        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-700 whitespace-nowrap mx-8">GÜNGÖREN</span>
+        <span class="text-neutral-800 mx-2">—</span>
+        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-700 whitespace-nowrap mx-8">TÜRKÇE RAP</span>
+        <span class="text-neutral-800 mx-2">—</span>
+        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-700 whitespace-nowrap mx-8">SOKAK</span>
+        <span class="text-neutral-800 mx-2">—</span>
+        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-700 whitespace-nowrap mx-8">GHETTO</span>
+        <span class="text-neutral-800 mx-2">—</span>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="py-28 md:py-40 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 md:gap-24 items-center">
+        <div class="img-reveal">
+            <img src="https://z-cdn-media.chatglm.cn/files/d7795a45-651b-4a62-8f3c-731d69d9bc3d.jpeg?auth_key=1878290494-29c2b00655bf429381dd767ff0f1ca44-0-567efef0f4f7a3c6c8b3953ce7be3ff7"
+                 alt="AKSAN" class="w-full aspect-[3/4] object-cover grayscale">
+        </div>
+        <div>
+            <p class="text-[10px] tracking-[0.4em] uppercase text-neutral-600 mb-6 fade-up">Hakkında</p>
+            <h2 class="font-oswald text-4xl md:text-6xl font-bold tracking-tight leading-[0.9] mb-8 fade-up" style="transition-delay:0.15s">GÜNGÖREN'<br>ÇOCUĞU</h2>
+            <p class="text-neutral-500 font-light leading-relaxed text-sm fade-up" style="transition-delay:0.3s">
+                Aksan, İstanbul Güngören'in sokaklarında büyümüş, hayatın gerçeklerini müziğine taşıyan bir rap sanatçısıdır. Sözlerinde mahalle hikayelerini, mücadeleyi ve direnci anlatır. Sahne performansı ve otantik tarzıyla Türkçe rap sahnesinde kendine özgü bir yer edinmiştir.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="max-w-5xl mx-auto h-[1px] bg-white/5"></div>
+
+<!-- GALLERY — Full Grid -->
+<section id="gallery" class="py-28 md:py-40 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-16 fade-up">
+            <p class="text-[10px] tracking-[0.4em] uppercase text-neutral-600 mb-6">Galeri</p>
+            <h2 class="font-oswald text-4xl md:text-6xl font-bold tracking-tight">SAHNE</h2>
+        </div>
+
+        <!-- Grid with all 6 images -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4">
+            <!-- Row 1: Large + Small -->
+            <div class="md:col-span-7 gallery-card relative overflow-hidden img-reveal">
+                <img src="https://z-cdn-media.chatglm.cn/files/596b14f8-4c41-4cea-9df4-a2e945198250.jpeg?auth_key=1878290494-94952a5c09cf4406b9f992f6c377f152-0-053f61a7d65330a289ebdd159d7ac18b"
+                     alt="AKSAN Sahne" class="gallery-img w-full aspect-[4/3] object-cover grayscale">
+            </div>
+            <div class="md:col-span-5 gallery-card relative overflow-hidden img-reveal" style="transition-delay:0.15s">
+                <img src="https://z-cdn-media.chatglm.cn/files/b099f667-27c4-4078-ba75-d7ca2dca5c55.jpeg?auth_key=1878290494-d2592b00655bf429381dd767ff0f1ca44-0-6e02eb153ab43682ff39fb003e1cd36a"
+                     alt="AKSAN Konser" class="gallery-img w-full aspect-[4/3] object-cover grayscale">
+            </div>
+
+            <!-- Row 2: Small + Large -->
+            <div class="md:col-span-5 gallery-card relative overflow-hidden img-reveal" style="transition-delay:0.1s">
+                <img src="https://z-cdn-media.chatglm.cn/files/d1a836e2-0f94-42b4-b9e6-ea354c2e8143.jpeg?auth_key=1878290494-ab2a371dfe734205a101ab5f0fab6b38-0-dc9d2a4801d57e8536d07f4b324f696d"
+                     alt="AKSAN Ekip" class="gallery-img w-full aspect-[4/3] object-cover grayscale">
+            </div>
+            <div class="md:col-span-7 gallery-card relative overflow-hidden img-reveal" style="transition-delay:0.25s">
+                <img src="https://z-cdn-media.chatglm.cn/files/3bb346fb-beb6-4c43-82db-5a80dadc4ed3.jpeg?auth_key=1878290494-10968d6dbe98443cae14ad4b57a670d2-0-018ed59d7106f3e27d5ec14b0de26713"
+                     alt="AKSAN Performans" class="gallery-img w-full aspect-[4/3] object-cover grayscale">
+            </div>
+
+            <!-- Row 3: Two equal -->
+            <div class="md:col-span-6 gallery-card relative overflow-hidden img-reveal" style="transition-delay:0.05s">
+                <img src="https://z-cdn-media.chatglm.cn/files/2d968b3d-c51a-4686-b7df-1c2a970eecac.jpeg?auth_key=1878290494-68fbb7e2b55145b1acbecb0041277df7-0-8592c97a4194ef144c021b5a34bda22b"
+                     alt="AKSAN Mikrofon" class="gallery-img w-full aspect-[3/2] object-cover grayscale">
+            </div>
+            <div class="md:col-span-6 gallery-card relative overflow-hidden img-reveal" style="transition-delay:0.2s">
+                <img src="https://z-cdn-media.chatglm.cn/files/d7795a45-651b-4a62-8f3c-731d69d9bc3d.jpeg?auth_key=1878290494-29c2b00655bf429381dd767ff0f1ca44-0-567efef0f4f7a3c6c8b3953ce7be3ff7"
+                     alt="AKSAN Sahne" class="gallery-img w-full aspect-[3/2] object-cover grayscale">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="max-w-5xl mx-auto h-[1px] bg-white/5"></div>
+
+<!-- HORIZONTAL SCROLL SECTION -->
+<section class="py-28 md:py-40">
+    <div class="px-6 md:px-12 mb-12 fade-up">
+        <p class="text-[10px] tracking-[0.4em] uppercase text-neutral-600 mb-6">Anlar</p>
+        <h2 class="font-oswald text-4xl md:text-6xl font-bold tracking-tight">YAKALANAN</h2>
+    </div>
+    <div class="horizontal-wrap">
+        <div class="w-[75vw] md:w-[35vw] flex-shrink-0 gallery-card relative overflow-hidden">
+            <img src="https://z-cdn-media.chatglm.cn/files/596b14f8-4c41-4cea-9df4-a2e945198250.jpeg?auth_key=1878290494-94952a5c09cf4406b9f992f6c377f152-0-053f61a7d65330a289ebdd159d7ac18b"
+                 alt="" class="gallery-img w-full aspect-[16/10] object-cover grayscale">
+        </div>
+        <div class="w-[75vw] md:w-[35vw] flex-shrink-0 gallery-card relative overflow-hidden">
+            <img src="https://z-cdn-media.chatglm.cn/files/b099f667-27c4-4078-ba75-d7ca2dca5c55.jpeg?auth_key=1878290494-d2592b00655bf429381dd767ff0f1ca44-0-6e02eb153ab43682ff39fb003e1cd36a"
+                 alt="" class="gallery-img w-full aspect-[16/10] object-cover grayscale">
+        </div>
+        <div class="w-[75vw] md:w-[35vw] flex-shrink-0 gallery-card relative overflow-hidden">
+            <img src="https://z-cdn-media.chatglm.cn/files/3bb346fb-beb6-4c43-82db-5a80dadc4ed3.jpeg?auth_key=1878290494-10968d6dbe98443cae14ad4b57a670d2-0-018ed59d7106f3e27d5ec14b0de26713"
+                 alt="" class="gallery-img w-full aspect-[16/10] object-cover grayscale">
+        </div>
+        <div class="w-[75vw] md:w-[35vw] flex-shrink-0 gallery-card relative overflow-hidden">
+            <img src="https://z-cdn-media.chatglm.cn/files/d1a836e2-0f94-42b4-b9e6-ea354c2e8143.jpeg?auth_key=1878290494-ab2a371dfe734205a101ab5f0fab6b38-0-dc9d2a4801d57e8536d07f4b324f696d"
+                 alt="" class="gallery-img w-full aspect-[16/10] object-cover grayscale">
+        </div>
+    </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="max-w-5xl mx-auto h-[1px] bg-white/5"></div>
+
+<!-- CONTACT -->
+<section id="contact" class="py-28 md:py-40 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div class="fade-up">
+            <p class="text-[10px] tracking-[0.4em] uppercase text-neutral-600 mb-6">İletişim</p>
+            <h2 class="font-oswald text-4xl md:text-6xl font-bold tracking-tight leading-[0.9]">BİZE<br>ULAŞ</h2>
+        </div>
+        <div class="space-y-5 fade-up" style="transition-delay:0.2s">
+            <a href="mailto:aksan@music.com" class="flex items-center gap-4 group">
+                <span class="iconify text-lg text-neutral-700 group-hover:text-white transition-colors duration-300" data-icon="lucide:mail"></span>
+                <span class="text-sm text-neutral-600 group-hover:text-white transition-colors duration-300 tracking-wide">aksan@music.com</span>
+            </a>
+            <a href="#" class="flex items-center gap-4 group">
+                <span class="iconify text-lg text-neutral-700 group-hover:text-white transition-colors duration-300" data-icon="mdi:instagram"></span>
+                <span class="text-sm text-neutral-600 group-hover:text-white transition-colors duration-300 tracking-wide">@aksan</span>
+            </a>
+            <a href="#" class="flex items-center gap-4 group">
+                <span class="iconify text-lg text-neutral-700 group-hover:text-white transition-colors duration-300" data-icon="mdi:youtube"></span>
+                <span class="text-sm text-neutral-600 group-hover:text-white transition-colors duration-300 tracking-wide">AKSAN</span>
+            </a>
+            <a href="#" class="flex items-center gap-4 group">
+                <span class="iconify text-lg text-neutral-700 group-hover:text-white transition-colors duration-300" data-icon="mdi:spotify"></span>
+                <span class="text-sm text-neutral-600 group-hover:text-white transition-colors duration-300 tracking-wide">AKSAN</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-8 px-6 md:px-12 border-t border-white/5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <span class="font-oswald text-sm font-semibold tracking-tight">AKSAN</span>
+        <span class="text-[10px] tracking-[0.2em] uppercase text-neutral-800">© 2025</span>
+    </div>
+</footer>
+
+<script>
+    // PRELOADER
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.getElementById('preloader').classList.add('done');
+        }, 1800);
+    });
+
+    // CURSOR
+    const cursor = document.getElementById('cursor');
+    let cx = 0, cy = 0, tx = 0, ty = 0;
+    document.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+    function animCursor() {
+        cx += (tx - cx) * 0.12;
+        cy += (ty - cy) * 0.12;
+        cursor.style.transform = `translate(${cx - 4}px, ${cy - 4}px)`;
+        requestAnimationFrame(animCursor);
+    }
+    animCursor();
+
+    // MENU
+    const menuBtn = document.getElementById('menuBtn');
+    const fsMenu = document.getElementById('fsMenu');
+    let menuOpen = false;
+    menuBtn.addEventListener('click', () => {
+        menuOpen = !menuOpen;
+        menuBtn.classList.toggle('active');
+        fsMenu.classList.toggle('open');
+        document.body.style.overflow = menuOpen ? 'hidden' : '';
+    });
+    fsMenu.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+            menuOpen = false;
+            menuBtn.classList.remove('active');
+            fsMenu.classList.remove('open');
+            document.body.style.overflow = '';
+        });
+    });
+
+    // SCROLL ANIMATIONS
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.fade-up, .img-reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
