@@ -2,16 +2,16 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="description" content="Güngören doğumlu Aksan, sokakların gerçeklerini Türkçe rap'in ritmiyle buluşturuyor. Müzik, galeri ve iletişim bilgileri.">
-    <meta name="keywords" content="Aksan, Türkçe Rap, Güngören, Sokak, Hip Hop, Müzik">
+    <meta name="keywords" content="Aksan, Türkçe Rap, Güngören, Sokak, Hip Hop, Müzik, GNG Clan, Günah Albüm, Sahne Performansı, Rapçi, İstanbul, Türkiye, Rap Müzik, Trap Sound, Ghetto Kültürü, 212">
     <title>AKSAN</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎙️</text></svg>">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=3">
+    <link rel="stylesheet" href="css/styles.css?v=5">
     <script>
         tailwind.config = {
             theme: {
@@ -25,7 +25,7 @@
         }
     </script>
 </head>
-<body>
+<body class="bg-black text-white antialiased">
 
 <!-- Cursor -->
 <div class="cursor-dot" id="cursor"></div>
@@ -35,32 +35,47 @@
 
 <!-- Preloader -->
 <div class="preloader" id="preloader">
-    <span class="preloader-text text-white">AKSAN</span>
+    <!-- Removed AKSAN text to prevent duplicate on screen splash -->
 </div>
 
 <!-- Fullscreen Menu -->
 <div class="fullscreen-menu" id="fsMenu">
-    <nav class="flex flex-col items-start gap-2 px-10">
-        <a href="#hero" class="menu-item text-4xl md:text-6xl font-extralight tracking-[0.08em] text-neutral-600 hover:text-white transition-colors duration-300">Ana Sayfa</a>
-        <a href="#about" class="menu-item text-4xl md:text-6xl font-extralight tracking-[0.08em] text-neutral-600 hover:text-white transition-colors duration-300">Hakkında</a>
-        <a href="#gallery" class="menu-item text-4xl md:text-6xl font-extralight tracking-[0.08em] text-neutral-600 hover:text-white transition-colors duration-300">Galeri</a>
-        <a href="#album" class="menu-item text-4xl md:text-6xl font-extralight tracking-[0.08em] text-neutral-600 hover:text-white transition-colors duration-300">Albüm</a>
-        <a href="#music" class="menu-item text-4xl md:text-6xl font-extralight tracking-[0.08em] text-neutral-600 hover:text-white transition-colors duration-300">Müzik</a>
-        <a href="#contact" class="menu-item text-4xl md:text-6xl font-extralight tracking-[0.08em] text-neutral-600 hover:text-white transition-colors duration-300">İletişim</a>
-    </nav>
+    <div class="menu-bg"></div>
+    <div class="w-full h-full flex items-center justify-center relative z-10">
+        <nav class="flex flex-col items-center gap-6 md:gap-8">
+            <div class="menu-item-wrapper"><a href="#hero" class="menu-item font-oswald text-4xl md:text-6xl font-bold uppercase tracking-[0.1em] text-white/50 hover:text-white transition-colors duration-300">Ana Sayfa</a></div>
+            <div class="menu-item-wrapper"><a href="#about" class="menu-item font-oswald text-4xl md:text-6xl font-bold uppercase tracking-[0.1em] text-white/50 hover:text-white transition-colors duration-300">Hakkında</a></div>
+            <div class="menu-item-wrapper"><a href="#gallery" class="menu-item font-oswald text-4xl md:text-6xl font-bold uppercase tracking-[0.1em] text-white/50 hover:text-white transition-colors duration-300">Galeri</a></div>
+            <div class="menu-item-wrapper"><a href="#album" class="menu-item font-oswald text-4xl md:text-6xl font-bold uppercase tracking-[0.1em] text-white/50 hover:text-white transition-colors duration-300">Albüm</a></div>
+            <div class="menu-item-wrapper"><a href="#music" class="menu-item font-oswald text-4xl md:text-6xl font-bold uppercase tracking-[0.1em] text-white/50 hover:text-white transition-colors duration-300">Müzik</a></div>
+            <div class="menu-item-wrapper"><a href="#contact" class="menu-item font-oswald text-4xl md:text-6xl font-bold uppercase tracking-[0.1em] text-white/50 hover:text-white transition-colors duration-300">İletişim</a></div>
+        </nav>
+    </div>
 </div>
 
 <!-- NAV -->
-<nav class="fixed top-0 left-0 w-full z-[99999] px-6 md:px-12 py-5 flex items-center justify-between">
-    <a href="#" class="font-oswald text-lg font-semibold tracking-tight">AKSAN</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Menü">
+<header class="header-nav hidden-initially fixed top-0 left-0 w-full px-6 md:px-12 py-5 flex items-center justify-between transition-all duration-500 z-[100001]">
+    <a href="#hero" class="font-oswald text-xl md:text-2xl font-bold tracking-widest text-white relative z-[100001]">AKSAN</a>
+    
+    <!-- Masaüstü Nav Linkleri (Aralıklar Genişletildi) -->
+    <nav class="desktop-nav hidden md:flex items-center gap-8 lg:gap-14 relative z-[100001]">
+        <a href="#hero" class="font-oswald text-xs lg:text-sm font-medium uppercase tracking-[0.15em] text-neutral-400 hover:text-white transition-colors duration-300">Ana Sayfa</a>
+        <a href="#about" class="font-oswald text-xs lg:text-sm font-medium uppercase tracking-[0.15em] text-neutral-400 hover:text-white transition-colors duration-300">Hakkında</a>
+        <a href="#gallery" class="font-oswald text-xs lg:text-sm font-medium uppercase tracking-[0.15em] text-neutral-400 hover:text-white transition-colors duration-300">Galeri</a>
+        <a href="#album" class="font-oswald text-xs lg:text-sm font-medium uppercase tracking-[0.15em] text-neutral-400 hover:text-white transition-colors duration-300">Albüm</a>
+        <a href="#music" class="font-oswald text-xs lg:text-sm font-medium uppercase tracking-[0.15em] text-neutral-400 hover:text-white transition-colors duration-300">Müzik</a>
+        <a href="#contact" class="font-oswald text-xs lg:text-sm font-medium uppercase tracking-[0.15em] text-neutral-400 hover:text-white transition-colors duration-300">İletişim</a>
+    </nav>
+
+    <!-- Mobil Menü Butonu (Sadece mobilde görünür) -->
+    <button class="menu-btn md:hidden relative z-[100001]" id="menuBtn" aria-label="Menü">
         <span class="line1"></span>
         <span class="line2"></span>
     </button>
-</nav>
+</header>
 
 <!-- HERO SLIDER -->
-<section id="hero" class="relative h-screen flex items-end overflow-hidden">
+<section id="hero" class="relative h-[100dvh] w-full flex items-end overflow-hidden">
     <div class="hero-slide active" data-slide="0">
         <img src="aksan_resim/6050655721252130361.jpg" alt="AKSAN">
     </div>
@@ -87,328 +102,279 @@
     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/20 z-[3]"></div>
 
     <!-- Progress Bar -->
-    <div class="slide-progress running z-[5]" id="slideProgress"></div>
+    <div class="slide-progress z-[5]" id="slideProgress"></div>
 
     <!-- Text -->
-    <div class="relative z-[6] px-6 md:px-12 pb-10 md:pb-16 w-full">
-        <h1 class="hero-title font-oswald font-bold uppercase">AKSAN</h1>
-        <div class="hero-sub flex items-center gap-4 mt-5">
-            <span class="w-8 h-[1px] bg-white/30"></span>
-            <p class="text-[11px] tracking-[0.35em] uppercase text-neutral-500 font-light">Güngören · İstanbul</p>
+    <div class="relative z-[6] px-6 md:px-12 pb-12 md:pb-16 w-full flex justify-between items-end">
+        <div>
+            <h1 class="hero-title font-oswald font-bold uppercase">AKSAN</h1>
+            <div class="hero-sub flex items-center gap-4 mt-3 md:mt-5">
+                <span class="w-6 md:w-8 h-[1px] bg-white/30"></span>
+                <p class="text-[9px] md:text-[11px] tracking-[0.3em] md:tracking-[0.35em] uppercase text-neutral-400 font-light">Güngören · İstanbul</p>
+            </div>
         </div>
-    </div>
-
-    <!-- Slide Counter -->
-    <div class="absolute z-[6] bottom-10 md:bottom-16 right-6 md:right-12 hero-sub">
-        <span class="slide-counter text-[11px] tracking-[0.2em] text-neutral-600" id="slideCounter">01 / 07</span>
+        <div class="hero-sub hidden md:block">
+            <span class="slide-counter text-[11px] tracking-[0.2em] text-neutral-500 font-oswald" id="slideCounter">01 / 07</span>
+        </div>
     </div>
 </section>
 
 <!-- MARQUEE -->
-<div class="py-4 border-y border-white/5 overflow-hidden">
+<div class="py-4 border-y border-white/10 overflow-hidden bg-black relative z-10">
     <div class="marquee-inner">
-        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-700 whitespace-nowrap mx-8">AKSAN</span>
-        <span class="text-neutral-800 mx-2">—</span>
-        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-700 whitespace-nowrap mx-8">GÜNGÖREN</span>
-        <span class="text-neutral-800 mx-2">—</span>
-        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-700 whitespace-nowrap mx-8">TÜRKÇE RAP</span>
-        <span class="text-neutral-800 mx-2">—</span>
-        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-700 whitespace-nowrap mx-8">SOKAK</span>
-        <span class="text-neutral-800 mx-2">—</span>
-        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-700 whitespace-nowrap mx-8">GHETTO</span>
-        <span class="text-neutral-800 mx-2">—</span>
-        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-700 whitespace-nowrap mx-8">AKSAN</span>
-        <span class="text-neutral-800 mx-2">—</span>
-        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-700 whitespace-nowrap mx-8">GÜNGÖREN</span>
-        <span class="text-neutral-800 mx-2">—</span>
-        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-700 whitespace-nowrap mx-8">TÜRKÇE RAP</span>
-        <span class="text-neutral-800 mx-2">—</span>
-        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-700 whitespace-nowrap mx-8">SOKAK</span>
-        <span class="text-neutral-800 mx-2">—</span>
-        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-700 whitespace-nowrap mx-8">GHETTO</span>
-        <span class="text-neutral-800 mx-2">—</span>
+        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-600 whitespace-nowrap mx-8">AKSAN</span>
+        <span class="text-neutral-800 mx-2">•</span>
+        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-600 whitespace-nowrap mx-8">GÜNGÖREN</span>
+        <span class="text-neutral-800 mx-2">•</span>
+        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-600 whitespace-nowrap mx-8">RAP</span>
+        <span class="text-neutral-800 mx-2">•</span>
+        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-600 whitespace-nowrap mx-8">SOKAK</span>
+        <span class="text-neutral-800 mx-2">•</span>
+        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-600 whitespace-nowrap mx-8">GNG CLAN</span>
+        <span class="text-neutral-800 mx-2">•</span>
+        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-600 whitespace-nowrap mx-8">AKSAN</span>
+        <span class="text-neutral-800 mx-2">•</span>
+        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-600 whitespace-nowrap mx-8">GÜNGÖREN</span>
+        <span class="text-neutral-800 mx-2">•</span>
+        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-600 whitespace-nowrap mx-8">RAP</span>
+        <span class="text-neutral-800 mx-2">•</span>
+        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-600 whitespace-nowrap mx-8">SOKAK</span>
+        <span class="text-neutral-800 mx-2">•</span>
+        <span class="font-oswald text-xs tracking-[0.4em] uppercase text-neutral-600 whitespace-nowrap mx-8">GNG CLAN</span>
+        <span class="text-neutral-800 mx-2">•</span>
     </div>
 </div>
 
 <!-- ABOUT -->
-<section id="about" class="py-28 md:py-40 px-6 md:px-12">
+<section id="about" class="py-20 md:py-32 px-6 md:px-12 bg-black relative z-10">
     <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 md:gap-20 items-center">
         <div class="img-reveal">
             <img src="aksan_resim/6050655721252130368.jpg"
-                 alt="AKSAN" class="w-full aspect-[3/4] object-cover grayscale">
+                 alt="AKSAN" class="w-full aspect-[4/5] md:aspect-[3/4] object-cover grayscale rounded-sm">
         </div>
         <div>
-            <p class="text-[10px] tracking-[0.4em] uppercase text-neutral-600 mb-5 fade-up">Hakkında</p>
-            <h2 class="font-oswald text-4xl md:text-6xl font-bold tracking-tight leading-[0.9] mb-8 fade-up" style="transition-delay:0.1s">GÜNGÖREN'<br>ÇOCUĞU</h2>
-            <p class="text-neutral-500 font-light leading-relaxed text-sm fade-up" style="transition-delay:0.2s">
-                İstanbul Güngören doğumlu Aksan, sokakların gerçeklerini Türkçe rap'in ritmiyle buluşturuyor. Mahalle hikayeleri, mücadele ve direnç — sözlerinde hayatın kendisi var.
+            <p class="text-[10px] tracking-[0.4em] uppercase text-neutral-500 mb-4 fade-up">Hakkında</p>
+            
+            <!-- GNG Clan Başlık ve Yanına Eklenen gngclan.png -->
+            <div class="flex items-center gap-4 md:gap-6 mb-8 fade-up" style="transition-delay:0.1s">
+                <h2 class="font-oswald text-5xl md:text-7xl font-bold tracking-tight leading-[0.9] text-white m-0">GNG'<br>CLAN</h2>
+                <img src="aksan_resim/gng__clan/gngclan.png" alt="GNG Clan" class="w-16 sm:w-20 md:w-28 h-auto object-contain">
+            </div>
+
+            <p class="text-neutral-400 font-light leading-relaxed text-sm md:text-base fade-up" style="transition-delay:0.2s">
+                Mahlası Aksan olan rapçi, İstanbul’un Güngören ilçesinde büyümüş, Ghetto Need Gangstaz (GNG) ekibiyle birlikte sokak kültürünü ve trap sound’unu sahiplenen isimlerden biri hâline gelmiştir.
             </p>
         </div>
     </div>
 </section>
 
 <!-- DIVIDER -->
-<div class="max-w-5xl mx-auto h-[1px] bg-white/5"></div>
+<div class="w-full h-[1px] bg-white/10"></div>
 
 <!-- GALLERY -->
-<section id="gallery" class="py-28 md:py-40 px-6 md:px-12">
+<section id="gallery" class="py-20 md:py-32 px-6 md:px-12 bg-black relative z-10">
     <div class="max-w-7xl mx-auto">
-        <div class="mb-14 fade-up">
-            <p class="text-[10px] tracking-[0.4em] uppercase text-neutral-600 mb-5">Galeri</p>
-            <h2 class="font-oswald text-4xl md:text-6xl font-bold tracking-tight">SAHNE</h2>
+        <div class="mb-10 md:mb-14 fade-up">
+            <p class="text-[10px] tracking-[0.4em] uppercase text-neutral-500 mb-4">Galeri</p>
+            <h2 class="font-oswald text-5xl md:text-7xl font-bold tracking-tight text-white">SAHNE</h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6">
             <!-- Row 1 -->
-            <div class="md:col-span-7 gallery-card img-reveal">
+            <div class="md:col-span-7 gallery-card img-reveal rounded-sm">
                 <img src="aksan_resim/6050655721252130361.jpg"
                      alt="AKSAN" class="gallery-img w-full aspect-[4/3] object-cover">
             </div>
-            <div class="md:col-span-5 gallery-card img-reveal" style="transition-delay:0.12s">
+            <div class="md:col-span-5 gallery-card img-reveal rounded-sm" style="transition-delay:0.1s">
                 <img src="aksan_resim/6050655721252130362.jpg"
                      alt="AKSAN" class="gallery-img w-full aspect-[4/3] object-cover">
             </div>
 
             <!-- Row 2 -->
-            <div class="md:col-span-4 gallery-card img-reveal" style="transition-delay:0.08s">
+            <div class="md:col-span-4 gallery-card img-reveal rounded-sm" style="transition-delay:0.05s">
                 <img src="aksan_resim/6050655721252130363.jpg"
-                     alt="AKSAN" class="gallery-img w-full aspect-[3/4] object-cover">
+                     alt="AKSAN" class="gallery-img w-full aspect-[4/5] object-cover">
             </div>
-            <div class="md:col-span-4 gallery-card img-reveal" style="transition-delay:0.16s">
+            <div class="md:col-span-4 gallery-card img-reveal rounded-sm" style="transition-delay:0.1s">
                 <img src="aksan_resim/6050655721252130364.jpg"
-                     alt="AKSAN" class="gallery-img w-full aspect-[3/4] object-cover">
+                     alt="AKSAN" class="gallery-img w-full aspect-[4/5] object-cover">
             </div>
-            <div class="md:col-span-4 gallery-card img-reveal" style="transition-delay:0.24s">
+            <div class="md:col-span-4 gallery-card img-reveal rounded-sm" style="transition-delay:0.15s">
                 <img src="aksan_resim/6050655721252130365.jpg"
-                     alt="AKSAN" class="gallery-img w-full aspect-[3/4] object-cover">
+                     alt="AKSAN" class="gallery-img w-full aspect-[4/5] object-cover">
             </div>
 
             <!-- Row 3 — Full width -->
-            <div class="md:col-span-12 gallery-card img-reveal" style="transition-delay:0.05s">
+            <div class="md:col-span-12 gallery-card img-reveal rounded-sm" style="transition-delay:0.05s">
                 <img src="aksan_resim/6050655721252130366.jpg"
-                     alt="AKSAN" class="gallery-img w-full aspect-[21/8] object-cover">
+                     alt="AKSAN" class="gallery-img w-full aspect-[16/9] md:aspect-[21/8] object-cover">
             </div>
         </div>
     </div>
 </section>
 
 <!-- DIVIDER -->
-<div class="max-w-5xl mx-auto h-[1px] bg-white/5"></div>
-
-<!-- HORIZONTAL SCROLL -->
-<section class="py-28 md:py-40 overflow-hidden">
-    <div class="px-6 md:px-12 mb-10 fade-up">
-        <p class="text-[10px] tracking-[0.4em] uppercase text-neutral-600 mb-5">Anlar</p>
-        <h2 class="font-oswald text-4xl md:text-6xl font-bold tracking-tight">YAKALANAN</h2>
-    </div>
-    <div class="horizontal-wrap">
-        <div class="w-[80vw] md:w-[28vw] gallery-card img-reveal">
-            <img src="aksan_resim/6050655721252130367.jpg"
-                 alt="" class="gallery-img w-full aspect-[3/4] object-cover">
-        </div>
-        <div class="w-[80vw] md:w-[28vw] gallery-card img-reveal">
-            <img src="aksan_resim/6050655721252130368.jpg"
-                 alt="" class="gallery-img w-full aspect-[3/4] object-cover">
-        </div>
-        <div class="w-[80vw] md:w-[28vw] gallery-card img-reveal">
-            <img src="aksan_resim/6050655721252130369.jpg"
-                 alt="" class="gallery-img w-full aspect-[3/4] object-cover">
-        </div>
-        <div class="w-[80vw] md:w-[28vw] gallery-card img-reveal">
-            <img src="aksan_resim/6050655721252130372.jpg"
-                 alt="" class="gallery-img w-full aspect-[3/4] object-cover">
-        </div>
-        <div class="w-[80vw] md:w-[28vw] gallery-card img-reveal">
-            <img src="aksan_resim/6050655721252130361.jpg"
-                 alt="" class="gallery-img w-full aspect-[3/4] object-cover">
-        </div>
-        <div class="w-[80vw] md:w-[28vw] gallery-card img-reveal">
-            <img src="aksan_resim/6050655721252130362.jpg"
-                 alt="" class="gallery-img w-full aspect-[3/4] object-cover">
-        </div>
-        <div class="w-[80vw] md:w-[28vw] gallery-card img-reveal">
-            <img src="aksan_resim/6050655721252130363.jpg"
-                 alt="" class="gallery-img w-full aspect-[3/4] object-cover">
-        </div>
-        <div class="w-[80vw] md:w-[28vw] gallery-card img-reveal">
-            <img src="aksan_resim/6050655721252130364.jpg"
-                 alt="" class="gallery-img w-full aspect-[3/4] object-cover">
-        </div>
-        <div class="w-[80vw] md:w-[28vw] gallery-card img-reveal">
-            <img src="aksan_resim/6050655721252130365.jpg"
-                 alt="" class="gallery-img w-full aspect-[3/4] object-cover">
-        </div>
-        <div class="w-[80vw] md:w-[28vw] gallery-card img-reveal">
-            <img src="aksan_resim/6050655721252130366.jpg"
-                 alt="" class="gallery-img w-full aspect-[3/4] object-cover">
-        </div>
-    </div>
-</section>
-
-<!-- DIVIDER -->
-<div class="max-w-5xl mx-auto h-[1px] bg-white/5"></div>
+<div class="w-full h-[1px] bg-white/10"></div>
 
 <!-- ALBUM -->
-<section id="album" class="py-28 md:py-40 px-6 md:px-12">
+<section id="album" class="py-20 md:py-32 px-6 md:px-12 bg-black relative z-10">
     <div class="max-w-7xl mx-auto">
-        <div class="mb-14 fade-up">
-            <p class="text-[10px] tracking-[0.4em] uppercase text-neutral-600 mb-5">Albüm</p>
-            <h2 class="font-oswald text-4xl md:text-6xl font-bold tracking-tight">GÜNAH</h2>
+        <div class="mb-10 md:mb-14 fade-up">
+            <p class="text-[10px] tracking-[0.4em] uppercase text-neutral-500 mb-4">Albüm</p>
+            <h2 class="font-oswald text-5xl md:text-7xl font-bold tracking-tight text-white">GÜNAH</h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="md:col-span-2 gallery-card img-reveal">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+            <div class="col-span-2 md:col-span-2 gallery-card img-reveal rounded-sm">
                 <img src="aksan_resim/Günah_albüm/6050655721252130372.jpg"
                      alt="Günah Albüm" class="gallery-img w-full aspect-[4/3] object-cover">
             </div>
-            <div class="md:col-span-1 gallery-card img-reveal" style="transition-delay:0.1s">
+            <div class="col-span-1 md:col-span-1 gallery-card img-reveal rounded-sm" style="transition-delay:0.1s">
                 <img src="aksan_resim/Günah_albüm/6050655721252130373.jpg"
-                     alt="Günah Albüm" class="gallery-img w-full aspect-[3/4] object-cover">
+                     alt="Günah Albüm" class="gallery-img w-full aspect-[4/5] object-cover">
             </div>
-            <div class="md:col-span-1 gallery-card img-reveal" style="transition-delay:0.15s">
+            <div class="col-span-1 md:col-span-1 gallery-card img-reveal rounded-sm" style="transition-delay:0.2s">
                 <img src="aksan_resim/Günah_albüm/6050655721252130374.jpg"
-                     alt="Günah Albüm" class="gallery-img w-full aspect-[3/4] object-cover">
+                     alt="Günah Albüm" class="gallery-img w-full aspect-[4/5] object-cover">
             </div>
-            <div class="md:col-span-1 gallery-card img-reveal" style="transition-delay:0.2s">
+            <div class="col-span-1 md:col-span-1 gallery-card img-reveal rounded-sm" style="transition-delay:0.05s">
                 <img src="aksan_resim/Günah_albüm/6050655721252130375.jpg"
-                     alt="Günah Albüm" class="gallery-img w-full aspect-[3/4] object-cover">
+                     alt="Günah Albüm" class="gallery-img w-full aspect-[4/5] object-cover">
             </div>
-            <div class="md:col-span-1 gallery-card img-reveal" style="transition-delay:0.25s">
+            <div class="col-span-1 md:col-span-1 gallery-card img-reveal rounded-sm" style="transition-delay:0.1s">
                 <img src="aksan_resim/Günah_albüm/6050655721252130376.jpg"
-                     alt="Günah Albüm" class="gallery-img w-full aspect-[3/4] object-cover">
+                     alt="Günah Albüm" class="gallery-img w-full aspect-[4/5] object-cover">
             </div>
-            <div class="md:col-span-3 gallery-card img-reveal" style="transition-delay:0.3s">
+            <div class="col-span-2 md:col-span-2 gallery-card img-reveal rounded-sm" style="transition-delay:0.15s">
                 <img src="aksan_resim/Günah_albüm/6050655721252130377.jpg"
-                     alt="Günah Albüm" class="gallery-img w-full aspect-[21/8] object-cover">
+                     alt="Günah Albüm" class="gallery-img w-full aspect-[4/3] object-cover">
             </div>
         </div>
     </div>
 </section>
 
 <!-- DIVIDER -->
-<div class="max-w-5xl mx-auto h-[1px] bg-white/5"></div>
+<div class="w-full h-[1px] bg-white/10"></div>
 
 <!-- MUSIC -->
-<section id="music" class="py-28 md:py-40 px-6 md:px-12">
+<section id="music" class="py-20 md:py-32 px-6 md:px-12 bg-black relative z-10">
     <div class="max-w-7xl mx-auto">
-        <div class="mb-14 md:mb-20 fade-up text-center md:text-left">
-            <p class="text-[10px] tracking-[0.4em] uppercase text-neutral-600 mb-5">Müzik</p>
-            <h2 class="font-oswald text-4xl md:text-6xl font-bold tracking-tight">DİNLE</h2>
+        <div class="mb-12 md:mb-20 fade-up text-center">
+            <p class="text-[10px] tracking-[0.4em] uppercase text-neutral-500 mb-4">Müzik</p>
+            <h2 class="font-oswald text-5xl md:text-7xl font-bold tracking-tight text-white">DİNLE</h2>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-10 md:gap-8 justify-items-center md:justify-items-start">
+        <div class="flex flex-wrap justify-center gap-10 md:gap-16 items-center">
             <!-- Spotify -->
-            <a href="https://open.spotify.com/artist/2FxQclQGMiFwn3OUUiLJHn" target="_blank" rel="noopener" class="group flex flex-col items-center justify-center gap-4 fade-up">
-                <span class="iconify text-5xl md:text-6xl text-neutral-600 group-hover:text-white group-hover:scale-110 transition-all duration-300" data-icon="mdi:spotify"></span>
-                <p class="font-oswald text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-neutral-500 group-hover:text-white transition-colors duration-300">Spotify</p>
+            <a href="https://open.spotify.com/artist/35vCEk68DtAxh7gDAzhoKK" target="_blank" rel="noopener" class="platform-link fade-up">
+                <span class="iconify" data-icon="mdi:spotify"></span>
+                <span>Spotify</span>
             </a>
 
             <!-- Apple Music -->
-            <a href="https://music.apple.com/tr/artist/aksan" target="_blank" rel="noopener" class="group flex flex-col items-center justify-center gap-4 fade-up" style="transition-delay:0.05s">
-                <span class="iconify text-5xl md:text-6xl text-neutral-600 group-hover:text-white group-hover:scale-110 transition-all duration-300" data-icon="mdi:apple"></span>
-                <p class="font-oswald text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-neutral-500 group-hover:text-white transition-colors duration-300">Apple Music</p>
+            <a href="https://music.apple.com/us/artist/aksan/1455636468" target="_blank" rel="noopener" class="platform-link fade-up" style="transition-delay:0.05s">
+                <span class="iconify" data-icon="simple-icons:applemusic"></span>
+                <span>Apple Music</span>
             </a>
 
             <!-- YouTube Music -->
-            <a href="https://www.youtube.com/@AksanOfficial" target="_blank" rel="noopener" class="group flex flex-col items-center justify-center gap-4 fade-up" style="transition-delay:0.1s">
-                <span class="iconify text-5xl md:text-6xl text-neutral-600 group-hover:text-white group-hover:scale-110 transition-all duration-300" data-icon="mdi:youtube"></span>
-                <p class="font-oswald text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-neutral-500 group-hover:text-white transition-colors duration-300">YouTube</p>
+            <a href="https://www.youtube.com/@aksan.212" target="_blank" rel="noopener" class="platform-link fade-up" style="transition-delay:0.1s">
+                <span class="iconify" data-icon="simple-icons:youtubemusic"></span>
+                <span>YouTube</span>
             </a>
 
             <!-- Deezer -->
-            <a href="#" target="_blank" rel="noopener" class="group flex flex-col items-center justify-center gap-4 fade-up" style="transition-delay:0.15s">
-                <span class="iconify text-5xl md:text-6xl text-neutral-600 group-hover:text-white group-hover:scale-110 transition-all duration-300" data-icon="simple-icons:deezer"></span>
-                <p class="font-oswald text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-neutral-500 group-hover:text-white transition-colors duration-300">Deezer</p>
+            <a href="https://link.deezer.com/s/33eiivVA24ZdpAZD32hHm" target="_blank" rel="noopener" class="platform-link fade-up" style="transition-delay:0.15s">
+                <span class="iconify" data-icon="simple-icons:deezer"></span>
+                <span>Deezer</span>
             </a>
 
             <!-- Tidal -->
-            <a href="#" target="_blank" rel="noopener" class="group flex flex-col items-center justify-center gap-4 fade-up" style="transition-delay:0.2s">
-                <span class="iconify text-5xl md:text-6xl text-neutral-600 group-hover:text-white group-hover:scale-110 transition-all duration-300" data-icon="simple-icons:tidal"></span>
-                <p class="font-oswald text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-neutral-500 group-hover:text-white transition-colors duration-300">Tidal</p>
+            <a href="https://tidal.com/artist/8525360/u" target="_blank" rel="noopener" class="platform-link fade-up" style="transition-delay:0.2s">
+                <span class="iconify" data-icon="simple-icons:tidal"></span>
+                <span>Tidal</span>
             </a>
 
             <!-- Amazon Music -->
-            <a href="#" target="_blank" rel="noopener" class="group flex flex-col items-center justify-center gap-4 fade-up" style="transition-delay:0.25s">
-                <span class="iconify text-5xl md:text-6xl text-neutral-600 group-hover:text-white group-hover:scale-110 transition-all duration-300" data-icon="simple-icons:amazonmusic"></span>
-                <p class="font-oswald text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-neutral-500 group-hover:text-white transition-colors duration-300">Amazon</p>
+            <a href="https://music.amazon.com/artists/B06W2LKGFB/aksan" target="_blank" rel="noopener" class="platform-link fade-up" style="transition-delay:0.25s">
+                <span class="iconify" data-icon="simple-icons:amazonmusic"></span>
+                <span>Amazon</span>
             </a>
         </div>
     </div>
 </section>
 
 <!-- DIVIDER -->
-<div class="max-w-5xl mx-auto h-[1px] bg-white/5"></div>
+<div class="w-full h-[1px] bg-white/10"></div>
 
 <!-- CONTACT -->
-<section id="contact" class="py-28 md:py-40 px-6 md:px-12">
-    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 md:gap-24 items-start">
+<section id="contact" class="py-20 md:py-32 px-6 md:px-12 bg-black relative z-10">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
         
         <!-- Left: Form -->
         <div class="fade-up">
-            <p class="text-[10px] tracking-[0.4em] uppercase text-neutral-600 mb-5">İletişim</p>
-            <h2 class="font-oswald text-4xl md:text-6xl font-bold tracking-tight leading-[0.9]">BİZE<br>ULAŞ</h2>
+            <p class="text-[10px] tracking-[0.4em] uppercase text-neutral-500 mb-4">İletişim</p>
+            <h2 class="font-oswald text-5xl md:text-7xl font-bold tracking-tight leading-[0.9] text-white mb-10">BİZE<br>ULAŞ</h2>
             
-            <form class="mt-12 md:mt-16 flex flex-col gap-6" action="#" method="POST" onsubmit="event.preventDefault(); alert('Mesajınız başarıyla iletildi!');">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <input type="text" placeholder="İsim Soyisim" class="w-full bg-transparent border-b border-white/20 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-white transition-colors duration-300" required>
-                    <input type="email" placeholder="E-Posta Adresi" class="w-full bg-transparent border-b border-white/20 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-white transition-colors duration-300" required>
+            <form class="flex flex-col gap-6" action="#" method="POST" onsubmit="event.preventDefault(); alert('Mesajınız başarıyla iletildi!');">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <input type="text" placeholder="İsim Soyisim" class="w-full bg-transparent border-b border-white/20 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white transition-colors duration-300" required>
+                    <input type="email" placeholder="E-Posta Adresi" class="w-full bg-transparent border-b border-white/20 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white transition-colors duration-300" required>
                 </div>
-                <textarea placeholder="Mesajınız..." rows="3" class="w-full bg-transparent border-b border-white/20 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-white transition-colors duration-300 resize-none" required></textarea>
+                <textarea placeholder="Mesajınız..." rows="3" class="w-full bg-transparent border-b border-white/20 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white transition-colors duration-300 resize-none" required></textarea>
                 <button type="submit" class="mt-4 self-start font-oswald tracking-[0.2em] text-xs uppercase bg-white text-black px-10 py-4 hover:bg-neutral-300 transition-colors duration-300">GÖNDER</button>
             </form>
         </div>
 
         <!-- Right: Contact Info & Social Media -->
-        <div class="fade-up" style="transition-delay:0.15s">
+        <div class="fade-up lg:pt-20" style="transition-delay:0.1s">
             
-            <!-- Direct Email -->
-            <div class="mb-12 md:mt-0 mt-8">
-                <p class="text-[10px] tracking-[0.2em] uppercase text-neutral-500 mb-6">İşbirlikleri & Menajerlik</p>
-                <a href="mailto:aksanmusic@gmail.com" class="group flex items-center gap-5">
-                    <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:border-white/30 group-hover:bg-white/10 transition-all duration-300 shrink-0">
-                        <span class="iconify text-xl text-neutral-400 group-hover:text-white transition-colors duration-300" data-icon="lucide:mail"></span>
-                    </div>
-                    <div class="min-w-0">
-                        <p class="font-oswald text-lg md:text-xl text-neutral-300 group-hover:text-white transition-colors duration-300 tracking-wide truncate">aksanmusic@gmail.com</p>
-                        <span class="text-xs text-neutral-500 group-hover:text-neutral-400 transition-colors duration-300 mt-1 block">Bize Doğrudan Ulaşın</span>
-                    </div>
-                </a>
-            </div>
-
-            <!-- Social Media -->
-            <div>
-                <p class="text-[10px] tracking-[0.2em] uppercase text-neutral-500 mb-6">Sosyal Medya</p>
-                <div class="flex flex-wrap gap-3 sm:gap-4">
-                    <a href="https://instagram.com/aksan.official" target="_blank" rel="noopener" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-transparent border border-white/10 flex items-center justify-center hover:bg-white hover:border-white group transition-all duration-300">
-                        <span class="iconify text-lg sm:text-xl text-neutral-400 group-hover:text-black transition-colors duration-300" data-icon="mdi:instagram"></span>
-                    </a>
-                    <a href="https://open.spotify.com/artist/2FxQclQGMiFwn3OUUiLJHn" target="_blank" rel="noopener" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-transparent border border-white/10 flex items-center justify-center hover:bg-white hover:border-white group transition-all duration-300">
-                        <span class="iconify text-lg sm:text-xl text-neutral-400 group-hover:text-black transition-colors duration-300" data-icon="mdi:spotify"></span>
-                    </a>
-                    <a href="https://www.youtube.com/@AksanOfficial" target="_blank" rel="noopener" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-transparent border border-white/10 flex items-center justify-center hover:bg-white hover:border-white group transition-all duration-300">
-                        <span class="iconify text-lg sm:text-xl text-neutral-400 group-hover:text-black transition-colors duration-300" data-icon="mdi:youtube"></span>
-                    </a>
-                    <a href="https://music.apple.com/tr/artist/aksan" target="_blank" rel="noopener" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-transparent border border-white/10 flex items-center justify-center hover:bg-white hover:border-white group transition-all duration-300">
-                        <span class="iconify text-lg sm:text-xl text-neutral-400 group-hover:text-black transition-colors duration-300" data-icon="mdi:apple"></span>
-                    </a>
-                    <a href="https://twitter.com/aksanrap" target="_blank" rel="noopener" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-transparent border border-white/10 flex items-center justify-center hover:bg-white hover:border-white group transition-all duration-300">
-                        <span class="iconify text-lg sm:text-xl text-neutral-400 group-hover:text-black transition-colors duration-300" data-icon="mdi:twitter"></span>
+            <div class="flex flex-col sm:flex-row gap-12 sm:gap-20 items-center sm:items-start text-center sm:text-left w-full">
+                <!-- Direct Email & Management -->
+                <div class="flex flex-col items-center sm:items-start w-full">
+                    <p class="text-[10px] tracking-[0.2em] uppercase text-neutral-500 mb-6 font-oswald font-semibold">İşbirlikleri & Menajerlik</p>
+                    <a href="mailto:aksanmusic@gmail.com" class="group flex items-center justify-center sm:justify-start gap-4">
+                        <span class="iconify text-2xl text-white group-hover:text-neutral-400 transition-colors duration-300" data-icon="lucide:mail"></span>
+                        <span class="font-oswald text-lg text-white group-hover:text-neutral-400 transition-colors duration-300 tracking-wide">aksanmusic@gmail.com</span>
                     </a>
                 </div>
+
+                <!-- Social Media -->
+                <div class="flex flex-col items-center sm:items-start w-full">
+                    <p class="text-[10px] tracking-[0.2em] uppercase text-neutral-500 mb-6 font-oswald font-semibold">Sosyal Medya</p>
+                    <div class="flex flex-wrap justify-center sm:justify-start gap-5">
+                        <a href="https://www.instagram.com/aksan.212/" target="_blank" rel="noopener" class="social-icon">
+                            <span class="iconify text-2xl" data-icon="mdi:instagram"></span>
+                        </a>
+                        <a href="https://open.spotify.com/artist/35vCEk68DtAxh7gDAzhoKK" target="_blank" rel="noopener" class="social-icon">
+                            <span class="iconify text-2xl" data-icon="mdi:spotify"></span>
+                        </a>
+                        <a href="https://www.youtube.com/@aksan.212" target="_blank" rel="noopener" class="social-icon">
+                            <span class="iconify text-2xl" data-icon="mdi:youtube"></span>
+                        </a>
+                        <a href="https://music.apple.com/us/artist/aksan/1455636468" target="_blank" rel="noopener" class="social-icon">
+                            <span class="iconify text-2xl" data-icon="simple-icons:applemusic"></span>
+                        </a>
+                        <a href="https://x.com/aksan_212" target="_blank" rel="noopener" class="social-icon">
+                            <span class="iconify text-2xl" data-icon="simple-icons:x"></span>
+                        </a>
+                    </div>
+                </div>
             </div>
+            
         </div>
     </div>
 </section>
 
 <!-- FOOTER -->
-<footer class="py-8 px-6 md:px-12 border-t border-white/5">
-    <div class="max-w-7xl mx-auto flex items-center justify-between">
-        <span class="font-oswald text-sm font-semibold tracking-tight">AKSAN</span>
-        <span class="text-[10px] tracking-[0.2em] uppercase text-neutral-800">© 2025 Güngören</span>
+<footer class="py-10 px-6 md:px-12 bg-black border-t border-white/10 relative z-10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="font-oswald text-lg font-bold tracking-widest text-white">AKSAN</span>
+        <span class="text-[10px] tracking-[0.3em] uppercase text-neutral-600 font-medium">© 2026 GNG CLAN</span>
     </div>
 </footer>
 
-<script src="js/script.js"></script>
+<script src="js/script.js?v=5"></script>
 
 </body>
 </html>
