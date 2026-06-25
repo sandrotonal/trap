@@ -33,36 +33,45 @@
 <!-- Grain -->
 <div class="grain"></div>
 
-<!-- Preloader -->
-<div class="preloader" id="preloader">
-    <!-- Removed AKSAN text to prevent duplicate on screen splash -->
+<!-- Cookie Consent Banner -->
+<div class="cookie-banner" id="cookieBanner">
+    <div class="cookie-content">
+        <div class="cookie-text">
+            <h3 class="font-oswald text-lg font-bold mb-2">🍪 Çerezler</h3>
+            <p class="text-sm text-neutral-400">Web sitemizi daha iyi bir deneyim sunmak için çerezler kullanıyoruz. Siteyi kullanmaya devam ederek çerez kullanımını kabul etmiş olursunuz.</p>
+        </div>
+        <div class="cookie-actions">
+            <button id="acceptCookies" class="cookie-btn accept">Kabul Et</button>
+            <button id="rejectCookies" class="cookie-btn reject">Reddet</button>
+        </div>
+    </div>
 </div>
 
 <!-- Fullscreen Menu -->
 <div class="fullscreen-menu" id="fsMenu">
     <div class="menu-bg"></div>
-    <div class="w-full h-full flex items-center justify-center relative z-10">
-        <nav class="flex flex-col items-center gap-6 md:gap-8">
-            <div class="menu-item-wrapper"><a href="#hero" class="menu-item font-oswald text-4xl md:text-6xl font-bold uppercase tracking-[0.1em] text-white/50 hover:text-white transition-colors duration-300">Ana Sayfa</a></div>
-            <div class="menu-item-wrapper"><a href="#about" class="menu-item font-oswald text-4xl md:text-6xl font-bold uppercase tracking-[0.1em] text-white/50 hover:text-white transition-colors duration-300">Hakkında</a></div>
-            <div class="menu-item-wrapper"><a href="#gallery" class="menu-item font-oswald text-4xl md:text-6xl font-bold uppercase tracking-[0.1em] text-white/50 hover:text-white transition-colors duration-300">Galeri</a></div>
-            <div class="menu-item-wrapper"><a href="#album" class="menu-item font-oswald text-4xl md:text-6xl font-bold uppercase tracking-[0.1em] text-white/50 hover:text-white transition-colors duration-300">Albüm</a></div>
-            <div class="menu-item-wrapper"><a href="#music" class="menu-item font-oswald text-4xl md:text-6xl font-bold uppercase tracking-[0.1em] text-white/50 hover:text-white transition-colors duration-300">Müzik</a></div>
-            <div class="menu-item-wrapper"><a href="#contact" class="menu-item font-oswald text-4xl md:text-6xl font-bold uppercase tracking-[0.1em] text-white/50 hover:text-white transition-colors duration-300">İletişim</a></div>
+    <div class="w-full h-full flex items-center justify-center relative z-10 px-6">
+        <nav class="flex flex-col items-center gap-6 md:gap-8 w-full">
+            <div class="menu-item-wrapper"><a href="#hero" class="menu-item font-oswald text-4xl sm:text-5xl font-bold uppercase tracking-widest text-neutral-200 hover:text-white transition-all duration-300">Ana Sayfa</a></div>
+            <div class="menu-item-wrapper"><a href="#about" class="menu-item font-oswald text-4xl sm:text-5xl font-bold uppercase tracking-widest text-neutral-200 hover:text-white transition-all duration-300">Hakkında</a></div>
+            <div class="menu-item-wrapper"><a href="#video" class="menu-item font-oswald text-4xl sm:text-5xl font-bold uppercase tracking-widest text-neutral-200 hover:text-white transition-all duration-300">Video</a></div>
+            <div class="menu-item-wrapper"><a href="#gallery" class="menu-item font-oswald text-4xl sm:text-5xl font-bold uppercase tracking-widest text-neutral-200 hover:text-white transition-all duration-300">Galeri</a></div>
+            <div class="menu-item-wrapper"><a href="#music" class="menu-item font-oswald text-4xl sm:text-5xl font-bold uppercase tracking-widest text-neutral-200 hover:text-white transition-all duration-300">Müzik</a></div>
+            <div class="menu-item-wrapper"><a href="#contact" class="menu-item font-oswald text-4xl sm:text-5xl font-bold uppercase tracking-widest text-neutral-200 hover:text-white transition-all duration-300">İletişim</a></div>
         </nav>
     </div>
 </div>
 
 <!-- NAV -->
-<header class="header-nav hidden-initially fixed top-0 left-0 w-full px-6 md:px-12 py-5 flex items-center justify-between transition-all duration-500 z-[100001]">
+<header class="header-nav fixed top-0 left-0 w-full px-6 md:px-12 py-5 flex items-center justify-between transition-all duration-500 z-[100001]">
     <a href="#hero" class="font-oswald text-xl md:text-2xl font-bold tracking-widest text-white relative z-[100001]">AKSAN</a>
     
     <!-- Masaüstü Nav Linkleri (Aralıklar Genişletildi) -->
     <nav class="desktop-nav hidden md:flex items-center gap-8 lg:gap-14 relative z-[100001]">
         <a href="#hero" class="font-oswald text-xs lg:text-sm font-medium uppercase tracking-[0.15em] text-neutral-400 hover:text-white transition-colors duration-300">Ana Sayfa</a>
         <a href="#about" class="font-oswald text-xs lg:text-sm font-medium uppercase tracking-[0.15em] text-neutral-400 hover:text-white transition-colors duration-300">Hakkında</a>
+        <a href="#video" class="font-oswald text-xs lg:text-sm font-medium uppercase tracking-[0.15em] text-neutral-400 hover:text-white transition-colors duration-300">Video</a>
         <a href="#gallery" class="font-oswald text-xs lg:text-sm font-medium uppercase tracking-[0.15em] text-neutral-400 hover:text-white transition-colors duration-300">Galeri</a>
-        <a href="#album" class="font-oswald text-xs lg:text-sm font-medium uppercase tracking-[0.15em] text-neutral-400 hover:text-white transition-colors duration-300">Albüm</a>
         <a href="#music" class="font-oswald text-xs lg:text-sm font-medium uppercase tracking-[0.15em] text-neutral-400 hover:text-white transition-colors duration-300">Müzik</a>
         <a href="#contact" class="font-oswald text-xs lg:text-sm font-medium uppercase tracking-[0.15em] text-neutral-400 hover:text-white transition-colors duration-300">İletişim</a>
     </nav>
@@ -171,6 +180,46 @@
 <!-- DIVIDER -->
 <div class="w-full h-[1px] bg-white/10"></div>
 
+<!-- VIDEO SECTION -->
+<section id="video" class="py-20 md:py-32 px-6 md:px-12 bg-black relative z-10">
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-10 md:mb-14 fade-up">
+            <p class="text-[10px] tracking-[0.4em] uppercase text-neutral-500 mb-4">Video</p>
+            <h2 class="font-oswald text-5xl md:text-7xl font-bold tracking-tight text-white">KLIPLER</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+            <div class="video-card fade-up">
+                <div class="video-wrapper">
+                    <iframe width="100%" height="315" src="https://www.youtube.com/embed/joXPzJdFkpA" title="AKSAN - GÜNAH ALBÜM" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-info mt-4">
+                    <h3 class="font-oswald text-xl font-bold text-white">GÜNAH ALBÜM</h3>
+                    <p class="text-sm text-neutral-500 mt-1">Resmi Klip</p>
+                </div>
+            </div>
+            
+            <div class="video-card fade-up" style="transition-delay:0.1s">
+                <div class="video-wrapper">
+                    <div class="flex items-center justify-center h-full bg-gradient-to-br from-neutral-900 to-black border border-white/5">
+                        <a href="https://www.youtube.com/@aksan.212" target="_blank" rel="noopener" class="flex flex-col items-center gap-4 hover:scale-105 transition-transform duration-300">
+                            <span class="iconify text-6xl text-white" data-icon="mdi:youtube"></span>
+                            <span class="font-oswald text-lg tracking-[0.2em] text-white">KANALA GİT</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="video-info mt-4">
+                    <h3 class="font-oswald text-xl font-bold text-white">TÜM VİDEOLAR</h3>
+                    <p class="text-sm text-neutral-500 mt-1">YouTube'da izle</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="w-full h-[1px] bg-white/10"></div>
+
 <!-- GALLERY -->
 <section id="gallery" class="py-20 md:py-32 px-6 md:px-12 bg-black relative z-10">
     <div class="max-w-7xl mx-auto">
@@ -256,6 +305,28 @@
 <!-- DIVIDER -->
 <div class="w-full h-[1px] bg-white/10"></div>
 
+<!-- NEWSLETTER -->
+<section id="newsletter" class="py-20 md:py-32 px-6 md:px-12 bg-black relative z-10 overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[20vw] font-oswald font-black text-white whitespace-nowrap">AKSAN</div>
+    </div>
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+        <div class="fade-up">
+            <p class="text-[10px] tracking-[0.4em] uppercase text-neutral-500 mb-4">Newsletter</p>
+            <h2 class="font-oswald text-5xl md:text-7xl font-bold tracking-tight text-white mb-6">HABERLERİ KAÇIRMA</h2>
+            <p class="text-neutral-400 text-sm md:text-base mb-10 max-w-2xl mx-auto">Yeni şarkılar, konser tarihleri ve özel içerikler hakkında ilk sen haberdar ol.</p>
+        </div>
+        
+        <form class="newsletter-form fade-up" style="transition-delay:0.1s" onsubmit="event.preventDefault(); alert('Başarıyla kaydoldun! 🎤');">
+            <input type="email" placeholder="E-posta adresin" class="newsletter-input" required>
+            <button type="submit" class="newsletter-btn font-oswald">ABONE OL</button>
+        </form>
+    </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="w-full h-[1px] bg-white/10"></div>
+
 <!-- MUSIC -->
 <section id="music" class="py-20 md:py-32 px-6 md:px-12 bg-black relative z-10">
     <div class="max-w-7xl mx-auto">
@@ -300,6 +371,50 @@
                 <span class="iconify" data-icon="simple-icons:amazonmusic"></span>
                 <span>Amazon</span>
             </a>
+        </div>
+    </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="w-full h-[1px] bg-white/10"></div>
+
+<!-- INSTAGRAM FEED -->
+<section id="instagram" class="py-20 md:py-32 px-6 md:px-12 bg-black relative z-10">
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-10 md:mb-14 fade-up text-center">
+            <p class="text-[10px] tracking-[0.4em] uppercase text-neutral-500 mb-4">Instagram</p>
+            <h2 class="font-oswald text-5xl md:text-7xl font-bold tracking-tight text-white mb-6">@AKSAN.212</h2>
+            <a href="https://www.instagram.com/aksan.212/" target="_blank" rel="noopener" class="inline-flex items-center gap-3 text-neutral-400 hover:text-white transition-colors duration-300">
+                <span class="iconify text-2xl" data-icon="mdi:instagram"></span>
+                <span class="font-oswald text-sm tracking-[0.2em] uppercase">Takip Et</span>
+            </a>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="instagram-card fade-up">
+                <img src="aksan_resim/6050655721252130367.jpg" alt="Instagram Post" class="w-full aspect-square object-cover">
+                <div class="instagram-overlay">
+                    <span class="iconify text-3xl" data-icon="mdi:instagram"></span>
+                </div>
+            </div>
+            <div class="instagram-card fade-up" style="transition-delay:0.05s">
+                <img src="aksan_resim/6050655721252130368.jpg" alt="Instagram Post" class="w-full aspect-square object-cover">
+                <div class="instagram-overlay">
+                    <span class="iconify text-3xl" data-icon="mdi:instagram"></span>
+                </div>
+            </div>
+            <div class="instagram-card fade-up" style="transition-delay:0.1s">
+                <img src="aksan_resim/6050655721252130369.jpg" alt="Instagram Post" class="w-full aspect-square object-cover">
+                <div class="instagram-overlay">
+                    <span class="iconify text-3xl" data-icon="mdi:instagram"></span>
+                </div>
+            </div>
+            <div class="instagram-card fade-up" style="transition-delay:0.15s">
+                <img src="aksan_resim/6050655721252130372.jpg" alt="Instagram Post" class="w-full aspect-square object-cover">
+                <div class="instagram-overlay">
+                    <span class="iconify text-3xl" data-icon="mdi:instagram"></span>
+                </div>
+            </div>
         </div>
     </div>
 </section>

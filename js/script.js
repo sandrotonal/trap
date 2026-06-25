@@ -1,23 +1,28 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // PRELOADER
-    const headerNav = document.querySelector('.header-nav');
-    window.addEventListener('load', () => {
+    // COOKIE BANNER
+    const cookieBanner = document.getElementById('cookieBanner');
+    const acceptBtn = document.getElementById('acceptCookies');
+    const rejectBtn = document.getElementById('rejectCookies');
+    
+    if (!localStorage.getItem('cookieConsent')) {
         setTimeout(() => {
-            document.getElementById('preloader').classList.add('done');
-            if(headerNav) {
-                headerNav.classList.add('show');
-            }
-        }, 800); // reduced from 1800 to make it faster
-    });
-
-    // Fallback if load event doesn't trigger
-    setTimeout(() => {
-        const preloader = document.getElementById('preloader');
-        if (preloader && !preloader.classList.contains('done')) {
-            preloader.classList.add('done');
-            if(headerNav) headerNav.classList.add('show');
-        }
-    }, 2500);
+            if(cookieBanner) cookieBanner.classList.add('show');
+        }, 2000);
+    }
+    
+    if(acceptBtn) {
+        acceptBtn.addEventListener('click', () => {
+            localStorage.setItem('cookieConsent', 'accepted');
+            cookieBanner.classList.remove('show');
+        });
+    }
+    
+    if(rejectBtn) {
+        rejectBtn.addEventListener('click', () => {
+            localStorage.setItem('cookieConsent', 'rejected');
+            cookieBanner.classList.remove('show');
+        });
+    }
 
     // CURSOR
     const cursor = document.getElementById('cursor');
@@ -57,6 +62,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // NAVBAR SCROLL EFFECT
+    const headerNav = document.querySelector('.header-nav');
     const handleScroll = () => {
         if (!headerNav) return;
         if (window.scrollY > 50 || document.documentElement.scrollTop > 50) {
@@ -70,7 +76,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // HERO SLIDER
     const slides = document.querySelectorAll('.hero-slide');
-    const progress = document.getElementById('slideProgress');
+    const slideProgress = document.getElementById('slideProgress');
     const counter = document.getElementById('slideCounter');
     if (slides.length > 0) {
         let current = 0;
@@ -89,15 +95,15 @@ document.addEventListener('DOMContentLoaded', function() {
             current = (current + 1) % total;
             slides[current].classList.add('active');
             updateCounter();
-            if (progress) {
-                progress.classList.remove('running');
-                void progress.offsetWidth; // trigger reflow
-                progress.classList.add('running');
+            if (slideProgress) {
+                slideProgress.classList.remove('running');
+                void slideProgress.offsetWidth; // trigger reflow
+                slideProgress.classList.add('running');
             }
         }
 
         setTimeout(() => {
-            if (progress) progress.classList.add('running');
+            if (slideProgress) slideProgress.classList.add('running');
             updateCounter();
             setInterval(nextSlide, interval);
         }, 1500);
@@ -119,5 +125,39 @@ document.addEventListener('DOMContentLoaded', function() {
     }, observerOptions);
 
     document.querySelectorAll('.fade-up, .img-reveal').forEach(el => observer.observe(el));
+
+    // PARALLAX SCROLL EFFECT (disabled on hero to prevent black screens)
+    let ticking = false;
+    const parallaxElements = document.querySelectorAll('.parallax-bg');
+    
+    function updateParallax() {
+        const scrolled = window.pageYOffset;
+        parallaxElements.forEach(el => {
+            const speed = 0.5;
+            el.style.transform = `translateY(${scrolled * speed}px)`;
+        });
+        ticking = false;
+    }
+    
+    window.addEventListener('scroll', () => {
+        if (!ticking && window.innerWidth > 768) {
+            window.requestAnimationFrame(updateParallax);
+            ticking = true;
+        }
+    }, { passive: true });
+
+    // SMOOTH SCROLL FOR ANCHOR LINKS
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if (href === '#' || href === '') return;
+            
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
 });
 
