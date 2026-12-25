@@ -1,0 +1,437 @@
+{
+  "albums": [
+    {
+      "id": "6831398682",
+      "title": "GÜNAH (DELUXE)",
+      "type": "Albüm",
+      "year": 2026,
+      "releaseDate": "2026-11-27",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3c/9a/61/3c9a61c4-8365-605c-7024-32cb1846cb41/26UMGIM25361.rgb.jpg/1200x1200bb.jpg",
+      "appleUrl": "https://music.apple.com/tr/album/g%C3%BCnah-deluxe/6831398682?uo=4",
+      "tracks": [
+        {
+          "no": 1,
+          "title": "Günah",
+          "artists": "Aksan",
+          "seconds": 183.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a0/df/94/a0df94ed-9817-deab-7c3d-0301207b1e65/mzaf_5450172904537415795.plus.aac.p.m4a"
+        },
+        {
+          "no": 2,
+          "title": "Cehennem",
+          "artists": "Aksan",
+          "seconds": 131.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/34/92/9d/34929d8e-0834-fff0-b385-46da1475bf98/mzaf_13143435575877186728.plus.aac.p.m4a"
+        },
+        {
+          "no": 3,
+          "title": "Çekmece",
+          "artists": "Aksan",
+          "seconds": 138.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/da/3f/2d/da3f2daf-6072-3a16-ca35-8d239f25cc1a/mzaf_6624321855988120498.plus.aac.p.m4a"
+        },
+        {
+          "no": 4,
+          "title": "Felaket",
+          "artists": "Aksan & Deniz Tekin",
+          "seconds": 291.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/33/32/db/3332db11-d2a4-59f2-6d87-37f4455d7e64/mzaf_11741716646444741212.plus.aac.p.m4a"
+        },
+        {
+          "no": 5,
+          "title": "Ölene Dek",
+          "artists": "Aksan",
+          "seconds": 192.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/67/ec/78/67ec7879-941b-651a-6142-abed9d9241e0/mzaf_2827508373373003601.plus.aac.p.m4a"
+        },
+        {
+          "no": 6,
+          "title": "+1",
+          "artists": "Aksan & YV",
+          "seconds": 202.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/56/e8/35/56e83557-26f5-9b31-4030-57995dcc48e6/mzaf_9150844726176922692.plus.aac.p.m4a"
+        },
+        {
+          "no": 7,
+          "title": "Boşuna",
+          "artists": "Aksan & UZI",
+          "seconds": 225.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/29/50/cc/2950cc36-4b50-dacc-99d5-9e2c91934234/mzaf_13615372813498857978.plus.aac.p.m4a"
+        },
+        {
+          "no": 8,
+          "title": "Sanırım Yaşlanıyorum",
+          "artists": "Aksan",
+          "seconds": 161.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4f/77/df/4f77dfad-ce21-743f-8048-acb89ed0ca3a/mzaf_10213777759020694982.plus.aac.p.m4a"
+        },
+        {
+          "no": 9,
+          "title": "Miras",
+          "artists": "Aksan",
+          "seconds": 193.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/79/93/69/799369ae-4f6d-b7aa-2e5e-2184ab9bd68b/mzaf_1009804361146035964.plus.aac.p.m4a"
+        },
+        {
+          "no": 10,
+          "title": "Şeytan",
+          "artists": "Aksan",
+          "seconds": 176.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f3/df/22/f3df2230-4dc0-f6d9-40db-6f0894bf693d/mzaf_5213316896278995542.plus.aac.p.m4a"
+        },
+        {
+          "no": 11,
+          "title": "Daha Koyu",
+          "artists": "Aksan & Critical",
+          "seconds": 243.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a0/9e/46/a09e46c1-ea45-e82d-9afb-7b4efcfc0f0b/mzaf_11062110964948759591.plus.aac.p.m4a"
+        },
+        {
+          "no": 12,
+          "title": "Benim Yüzümden",
+          "artists": "Aksan",
+          "seconds": 166.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/13/86/5b/13865beb-2e50-29c8-0c10-cb7ae54e012e/mzaf_9461992923212975245.plus.aac.p.m4a"
+        },
+        {
+          "no": 13,
+          "title": "Tuzak",
+          "artists": "Aksan",
+          "seconds": 118.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4f/3c/10/4f3c10a0-4045-3074-2769-c14c3016ce7f/mzaf_5758618058807271616.plus.aac.p.m4a"
+        },
+        {
+          "no": 14,
+          "title": "Bırakmak İçince Aklıma Gelir",
+          "artists": "Aksan",
+          "seconds": 168.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/37/ea/e9/37eae966-1d2a-f704-8aaa-6e394e11c1ec/mzaf_7395316968874300185.plus.aac.p.m4a"
+        },
+        {
+          "no": 15,
+          "title": "Kendimi Korumam Gerek",
+          "artists": "Aksan",
+          "seconds": 168.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5f/39/1d/5f391deb-ebfd-2232-f12c-5a39b5d66cdc/mzaf_13325303138061021694.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "1812439854",
+      "title": "TRAP ZONE",
+      "type": "Albüm",
+      "year": 2025,
+      "releaseDate": "2025-05-16",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/51/6d/4f/516d4f12-0499-aff8-f1c6-9fde69a26cd4/25UMGIM61903.rgb.jpg/1200x1200bb.jpg",
+      "appleUrl": "https://music.apple.com/tr/album/trap-zone/1812439854?uo=4",
+      "tracks": [
+        {
+          "no": 1,
+          "title": "Ekip",
+          "artists": "TRAP ZONE, Aksan & Modd",
+          "seconds": 204.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/33/f1/90/33f19088-f80d-db0a-9238-b8cceea2d7c0/mzaf_16989470966138115828.plus.aac.p.m4a"
+        },
+        {
+          "no": 2,
+          "title": "Wow",
+          "artists": "TRAP ZONE, Aksan, Modd, UZI & Critical",
+          "seconds": 228.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1b/b6/61/1bb66117-4944-5680-63ca-fa7344513c4a/mzaf_12663901763160965880.plus.aac.p.m4a"
+        },
+        {
+          "no": 3,
+          "title": "Parti",
+          "artists": "TRAP ZONE, Aksan, Modd & Tecezzi",
+          "seconds": 161.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/a1/d6/0aa1d6f0-0333-ef9c-a7bd-f5b30f364e91/mzaf_7856365090213932695.plus.aac.p.m4a"
+        },
+        {
+          "no": 4,
+          "title": "Underrated",
+          "artists": "TRAP ZONE, Aksan, Modd & Mavi",
+          "seconds": 218.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/99/c4/48/99c448c5-671c-6334-3440-643268323ac5/mzaf_1479208198242049188.plus.aac.p.m4a"
+        },
+        {
+          "no": 5,
+          "title": "Barbar",
+          "artists": "TRAP ZONE, Aksan, Modd & LEVO",
+          "seconds": 214.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2f/b7/0d/2fb70df8-9ed5-3024-689f-5f5c83272ae0/mzaf_1361125005326086825.plus.aac.p.m4a"
+        },
+        {
+          "no": 6,
+          "title": "Shot",
+          "artists": "TRAP ZONE, Aksan & Modd",
+          "seconds": 186.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8b/b8/3e/8bb83e85-299c-2405-01c0-85394eee9314/mzaf_10630423363521229828.plus.aac.p.m4a"
+        },
+        {
+          "no": 7,
+          "title": "Daha İyi",
+          "artists": "TRAP ZONE, Aksan & Modd",
+          "seconds": 157.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ae/71/48/ae714888-42f8-4c22-7fa9-98a633c2283a/mzaf_2936048450002211727.plus.aac.p.m4a"
+        },
+        {
+          "no": 8,
+          "title": "Risk",
+          "artists": "TRAP ZONE, Aksan & Modd",
+          "seconds": 203.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ab/85/d6/ab85d69f-28fd-b027-169a-ea3278f6f5f0/mzaf_734828782001905210.plus.aac.p.m4a"
+        },
+        {
+          "no": 9,
+          "title": "Familya",
+          "artists": "TRAP ZONE, Aksan & Modd",
+          "seconds": 136.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d4/1e/10/d41e1092-07e7-374f-ec0f-907d885997e1/mzaf_10083664420288430229.plus.aac.p.m4a"
+        },
+        {
+          "no": 10,
+          "title": "Bojack",
+          "artists": "TRAP ZONE, Aksan & Modd",
+          "seconds": 179.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/30/39/6f/30396f31-5263-6f4e-087a-a53adb85e322/mzaf_2926903169918728135.plus.aac.p.m4a"
+        },
+        {
+          "no": 11,
+          "title": "Adres",
+          "artists": "TRAP ZONE, Aksan & Modd",
+          "seconds": 159.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/73/e0/b8/73e0b8f7-a0ca-51a5-3b36-2ba30a4ea737/mzaf_3008441540547333083.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "6770689356",
+      "title": "Yüksek",
+      "type": "Albüm",
+      "year": 2023,
+      "releaseDate": "2023-05-05",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5f/8b/9a/5f8b9a2e-2afa-4879-5391-ca600d11b220/0.jpg/1200x1200bb.jpg",
+      "appleUrl": "https://music.apple.com/tr/album/y%C3%BCksek/6770689356?uo=4",
+      "tracks": [
+        {
+          "no": 1,
+          "title": "Nasıl İstersem",
+          "artists": "Aksan",
+          "seconds": 117.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/83/80/3c/83803c03-16ff-b809-b6cf-3db1ceff539d/mzaf_13201983075922491873.plus.aac.p.m4a"
+        },
+        {
+          "no": 2,
+          "title": "Yüksek",
+          "artists": "Aksan",
+          "seconds": 195.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8c/77/9e/8c779e12-ec60-8102-0c23-966f81202546/mzaf_17509619628937887999.plus.aac.p.m4a"
+        },
+        {
+          "no": 3,
+          "title": "Part Time Rockstar",
+          "artists": "Aksan & UZI",
+          "seconds": 202.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/12/4f/0e/124f0eee-4171-ffa5-d7e7-76a97a4cb965/mzaf_595549787862104506.plus.aac.p.m4a"
+        },
+        {
+          "no": 4,
+          "title": "Düşman",
+          "artists": "Aksan & BOUZA",
+          "seconds": 169.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1a/bb/6c/1abb6c61-6d65-3fb5-43a5-969bcc95de83/mzaf_9881452086257105392.plus.aac.p.m4a"
+        },
+        {
+          "no": 5,
+          "title": "Kavga",
+          "artists": "Aksan",
+          "seconds": 225.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/07/18/05/07180586-1b28-6e47-4ad6-9d89d78db10b/mzaf_12361159967962010649.plus.aac.p.m4a"
+        },
+        {
+          "no": 6,
+          "title": "Zafer",
+          "artists": "Aksan",
+          "seconds": 153.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0c/af/f5/0caff519-04eb-10fc-2fcf-8b20feb1e38e/mzaf_13304747208405713009.plus.aac.p.m4a"
+        },
+        {
+          "no": 7,
+          "title": "Merhamet",
+          "artists": "Aksan & Critical",
+          "seconds": 218.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/62/03/00/6203008e-bf30-c675-538e-a5cf0469cca3/mzaf_17451796382621814037.plus.aac.p.m4a"
+        },
+        {
+          "no": 8,
+          "title": "Prime Time",
+          "artists": "Aksan",
+          "seconds": 199.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f2/05/39/f20539f0-b306-6f13-eb71-5db87b0415a7/mzaf_12729656612078903217.plus.aac.p.m4a"
+        },
+        {
+          "no": 9,
+          "title": "Sold Out",
+          "artists": "Aksan",
+          "seconds": 196.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e1/5b/75/e15b75f3-3e8b-49be-93b3-581a32d88004/mzaf_8026066316889404844.plus.aac.p.m4a"
+        },
+        {
+          "no": 10,
+          "title": "Kim",
+          "artists": "Aksan",
+          "seconds": 148.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/23/80/85/23808584-0c93-429d-a7e8-122eb16e6d07/mzaf_15395102316521963252.plus.aac.p.m4a"
+        },
+        {
+          "no": 11,
+          "title": "Bihaber",
+          "artists": "Aksan & Murda",
+          "seconds": 190.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/09/83/10/0983102c-acf8-8840-e77f-163fb36bd01d/mzaf_11070221398850600603.plus.aac.p.m4a"
+        },
+        {
+          "no": 12,
+          "title": "Lades",
+          "artists": "Aksan",
+          "seconds": 195.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a3/3d/e4/a33de4e7-1171-075a-dc8f-135c59ed5059/mzaf_1836457263833368358.plus.aac.p.m4a"
+        },
+        {
+          "no": 13,
+          "title": "Değişemem",
+          "artists": "Aksan",
+          "seconds": 198.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/91/3a/b8/913ab811-7260-899f-0d75-1ba330843f14/mzaf_16252705964831905544.plus.aac.p.m4a"
+        },
+        {
+          "no": 14,
+          "title": "Çoktan Öldük Zaten",
+          "artists": "Aksan",
+          "seconds": 170.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/91/6d/94/916d94fa-2e45-437c-8bd7-36b042b1f980/mzaf_6382567820916311725.plus.aac.p.m4a"
+        },
+        {
+          "no": 15,
+          "title": "Birer Birer",
+          "artists": "Aksan",
+          "seconds": 216.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/da/28/02/da2802ec-3f8a-e322-8573-76b5b70852d8/mzaf_1692715969364348298.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "1524596745",
+      "title": "Illegal",
+      "type": "Albüm",
+      "year": 2020,
+      "releaseDate": "2020-07-24",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/02/81/61/02816120-5e88-1744-2b8a-b2fdc474062a/cover.jpg/1200x1200bb.jpg",
+      "appleUrl": "https://music.apple.com/tr/album/illegal/1524596745?uo=4",
+      "tracks": [
+        {
+          "no": 1,
+          "title": "Ballin",
+          "artists": "Aksan",
+          "seconds": 100.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2e/4f/c1/2e4fc12d-3af7-330f-29b1-55e05d5f2ba8/mzaf_13839108952949479441.plus.aac.p.m4a"
+        },
+        {
+          "no": 2,
+          "title": "Hikaye",
+          "artists": "Aksan & Mavi",
+          "seconds": 168.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ea/81/07/ea810770-2de4-dde3-96e2-49cfc823ef56/mzaf_8990074089996730667.plus.aac.p.m4a"
+        },
+        {
+          "no": 3,
+          "title": "Düzgün Kal",
+          "artists": "Aksan & UZI",
+          "seconds": 240.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8c/e5/38/8ce5387c-3d67-f4f8-0dda-ef2653bf5fc5/mzaf_16408391383014028009.plus.aac.p.m4a"
+        },
+        {
+          "no": 4,
+          "title": "Kaybol",
+          "artists": "Aksan & Modd",
+          "seconds": 183.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d1/72/f1/d172f1a1-226d-8e86-7325-ca6806acaf64/mzaf_12708809859052779767.plus.aac.p.m4a"
+        },
+        {
+          "no": 5,
+          "title": "Kendimden Başka",
+          "artists": "Aksan",
+          "seconds": 156.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d4/79/d7/d479d76f-70e2-2102-c231-a634e292d578/mzaf_5383749035593967367.plus.aac.p.m4a"
+        },
+        {
+          "no": 6,
+          "title": "Üçkaat",
+          "artists": "Aksan",
+          "seconds": 158.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/79/2b/c0/792bc013-8bc4-f9b7-6749-3d671c132a7e/mzaf_4459729824781167296.plus.aac.p.m4a"
+        },
+        {
+          "no": 7,
+          "title": "Illegal",
+          "artists": "Aksan",
+          "seconds": 205.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d8/6c/0b/d86c0bdb-5008-fecf-40c5-d3c857bc933d/mzaf_17202618806603412865.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "1455637487",
+      "title": "Output Nr.1",
+      "type": "EP",
+      "year": 2019,
+      "releaseDate": "2019-03-08",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e7/b0/00/e7b0008e-9ab0-30f6-585e-dba3639df7f2/cover.jpg/1200x1200bb.jpg",
+      "appleUrl": "https://music.apple.com/tr/album/output-nr-1-ep/1455637487?uo=4",
+      "tracks": [
+        {
+          "no": 1,
+          "title": "Intro",
+          "artists": "Aksan",
+          "seconds": 158.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/86/f1/c686f12a-8c5b-bff1-cafd-908a0af99a92/mzaf_1074512327204123657.plus.aac.p.m4a"
+        },
+        {
+          "no": 2,
+          "title": "Çekin Işıkları Gözümden",
+          "artists": "Aksan",
+          "seconds": 184.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f4/8e/71/f48e7186-f59d-3d37-f1a5-53292912b4da/mzaf_17187217563788217338.plus.aac.p.m4a"
+        },
+        {
+          "no": 3,
+          "title": "Bana Iyi Bak",
+          "artists": "Aksan",
+          "seconds": 241.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a1/8f/ea/a18feae4-bdfb-75a1-29c6-5c4f33763829/mzaf_11662868635258394023.plus.aac.p.m4a"
+        },
+        {
+          "no": 4,
+          "title": "212",
+          "artists": "Aksan",
+          "seconds": 245.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/86/7c/bb/867cbb97-a0e5-5761-d24b-52ee3d984129/mzaf_11929987123759222162.plus.aac.p.m4a"
+        },
+        {
+          "no": 5,
+          "title": "Bu Benim Savaşım",
+          "artists": "Aksan",
+          "seconds": 207.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ac/7e/9b/ac7e9bc3-6d08-cc55-fc0c-d5c02178c6e0/mzaf_14547551735715372788.plus.aac.p.m4a"
+        },
+        {
+          "no": 6,
+          "title": "Lanet",
+          "artists": "Aksan",
+          "seconds": 221.0,
+          "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b0/ab/31/b0ab31dd-c599-9863-3acb-bbe5582b5d68/mzaf_17350500632456778560.plus.aac.p.m4a"
+        }
+      ]
+    }
+  ]
+}

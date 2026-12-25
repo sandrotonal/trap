@@ -1,0 +1,15 @@
+{
+  "streaming": [
+    { "name": "Spotify", "url": "https://open.spotify.com/artist/35vCEk68DtAxh7gDAzhoKK", "icon": "spotify" },
+    { "name": "Apple Music", "url": "https://music.apple.com/us/artist/aksan/1455636468", "icon": "applemusic" },
+    { "name": "YouTube Music", "url": "https://www.youtube.com/@aksan.212", "icon": "youtubemusic" },
+    { "name": "Deezer", "url": "https://link.deezer.com/s/33eiivVA24ZdpAZD32hHm", "icon": "deezer" },
+    { "name": "Tidal", "url": "https://tidal.com/artist/8525360/u", "icon": "tidal" },
+    { "name": "Amazon Music", "url": "https://music.amazon.com/artists/B06W2LKGFB/aksan", "icon": "amazonmusic" }
+  ],
+  "social": [
+    { "name": "Instagram", "handle": "@aksan.212", "url": "https://www.instagram.com/aksan.212/", "icon": "instagram" },
+    { "name": "YouTube", "handle": "@aksan.212", "url": "https://www.youtube.com/@aksan.212", "icon": "youtube" },
+    { "name": "X", "handle": "@aksan_212", "url": "https://x.com/aksan_212", "icon": "x" }
+  ]
+}

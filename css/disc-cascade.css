@@ -1,0 +1,463 @@
+/* Disc Cascade Carousel — GÜNAH (DELUXE) Seamless Dark Stage */
+.dcc-root {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  height: 100svh;
+  min-height: 580px;
+  container-type: inline-size;
+  background: var(--bg, #070707);
+  color: var(--ink, #F2F0EB);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  --dcc-pad: clamp(20px, 4vw, 64px);
+  --dcc-s: clamp(190px, min(48vmin, 38vw), 410px);
+  --dcc-sheen: 0.62;
+  --dcc-spin: 22s;
+}
+
+.dcc-root:focus-visible {
+  outline: none;
+}
+
+.dcc-root[data-dragging],
+.dcc-root[data-dragging] .dcc-slide {
+  cursor: grabbing;
+}
+
+/* Remove inner hairline frame */
+.dcc-frame {
+  display: none;
+}
+
+.dcc-stage {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: var(--dcc-s);
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  perspective: calc(var(--dcc-s) * 3.2);
+}
+
+.dcc-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  border-radius: 50%;
+  cursor: pointer;
+  will-change: transform;
+  transform-style: preserve-3d;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.dcc-tilt {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.dcc-slide[data-active] .dcc-tilt {
+  transform: translateZ(var(--dcc-lift, 0px))
+    rotateX(calc(var(--dcc-py, 0) * -12deg))
+    rotateY(calc(var(--dcc-px, 0) * 12deg));
+}
+
+.dcc-slide[data-active]:hover {
+  --dcc-lift: calc(var(--dcc-s) * 0.05);
+}
+
+.dcc-shade {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate3d(0, 7%, -18px) scale(0.97);
+  background: radial-gradient(
+    circle closest-side,
+    transparent 30%,
+    rgba(0, 0, 0, 0.5) 54%,
+    rgba(0, 0, 0, 0.25) 82%,
+    transparent 100%
+  );
+}
+
+.dcc-edge,
+.dcc-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  -webkit-mask: radial-gradient(circle closest-side, transparent 16.6%, #000 17.1%);
+  mask: radial-gradient(circle closest-side, transparent 16.6%, #000 17.1%);
+}
+
+.dcc-edge {
+  transform: translateZ(-4px);
+  background: linear-gradient(160deg, #d7d9dc, #7e8287 55%, #c4c7cb);
+}
+
+.dcc-disc {
+  overflow: hidden;
+  background: #141416;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.26),
+    inset 0 0 0 2px rgba(0, 0, 0, 0.16);
+}
+
+.dcc-roll,
+.dcc-idle {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.dcc-roll {
+  transform: rotate(var(--dcc-roll, 0deg));
+}
+
+.dcc-root[data-spin] .dcc-idle {
+  animation: dcc-spin var(--dcc-spin) linear infinite;
+  animation-play-state: paused;
+}
+
+.dcc-root[data-spin] .dcc-slide[data-active] .dcc-idle {
+  animation-play-state: running;
+}
+
+.dcc-root[data-dragging] .dcc-slide .dcc-idle {
+  animation-play-state: paused;
+}
+
+@keyframes dcc-spin {
+  to { transform: rotate(1turn); }
+}
+
+.dcc-idle > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  display: block;
+  object-fit: cover;
+}
+
+.dcc-idle > svg,
+.dcc-hub {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  display: block;
+  overflow: visible;
+}
+
+.dcc-hub { pointer-events: none; }
+
+.dcc-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: var(--dcc-sheen);
+  background:
+    conic-gradient(
+      from calc(var(--dcc-glint, 0deg) + var(--dcc-px, 0) * 70deg),
+      transparent 0deg,
+      rgba(255, 255, 255, 0.48) 16deg,
+      transparent 38deg,
+      transparent 140deg,
+      rgba(150, 215, 255, 0.3) 168deg,
+      rgba(255, 170, 225, 0.3) 186deg,
+      rgba(255, 236, 170, 0.24) 200deg,
+      transparent 224deg,
+      transparent 360deg
+    ),
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.26), transparent 46%);
+}
+
+/* Top catalogue dropdown — borderless, sleek dark glass + custom thin scrollbar */
+.dcc-nav {
+  position: absolute;
+  top: clamp(24px, 3.2cqw, 42px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.dcc-eyebrow {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink, #F2F0EB);
+}
+
+.dcc-menu { position: relative; }
+
+.dcc-menubtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(242, 240, 235, 0.08);
+  color: var(--ink, #F2F0EB);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.dcc-menubtn:hover,
+.dcc-menubtn[aria-expanded="true"] {
+  background: rgba(242, 240, 235, 0.16);
+}
+
+.dcc-menubtn svg {
+  transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+  opacity: 0.75;
+}
+.dcc-menubtn[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.dcc-list {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 268px;
+  max-height: 312px;
+  overflow-y: auto;
+  padding: 6px;
+  list-style: none;
+  border: none;
+  border-radius: 12px;
+  background: rgba(14, 14, 15, 0.94);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  animation: dcc-drop 0.2s cubic-bezier(0.23, 1, 0.32, 1) both;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(242, 240, 235, 0.22) transparent;
+}
+
+.dcc-list::-webkit-scrollbar { width: 4px; }
+.dcc-list::-webkit-scrollbar-track { background: transparent; margin: 6px 0; }
+.dcc-list::-webkit-scrollbar-thumb {
+  background: rgba(242, 240, 235, 0.2);
+  border-radius: 999px;
+}
+.dcc-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(242, 240, 235, 0.38);
+}
+
+@keyframes dcc-drop {
+  from { opacity: 0; transform: translate(-50%, -6px) scale(0.98); }
+}
+
+.dcc-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: rgba(242, 240, 235, 0.68);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s;
+}
+
+.dcc-opt:hover,
+.dcc-opt:focus-visible {
+  outline: none;
+  background: rgba(242, 240, 235, 0.08);
+  color: #fff;
+}
+
+.dcc-opt[aria-current="true"] {
+  background: rgba(242, 240, 235, 0.11);
+  color: #fff;
+}
+
+.dcc-opt[aria-current="true"] .dcc-optt { font-weight: 600; }
+
+.dcc-optn { font-size: 11px; opacity: 0.4; font-variant-numeric: tabular-nums; min-width: 18px; }
+.dcc-opty { margin-left: auto; font-size: 11px; opacity: 0.45; font-variant-numeric: tabular-nums; }
+
+/* Editorial Album Metadata (Top Left) */
+.dcc-head {
+  position: absolute;
+  top: clamp(72px, 8cqw, 104px);
+  left: var(--dcc-pad);
+  z-index: 4;
+  width: clamp(180px, 24cqw, 300px);
+  pointer-events: none;
+}
+
+.dcc-title {
+  margin: 0 0 12px;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 3.4cqw, 48px);
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--ink, #F2F0EB);
+}
+
+.dcc-dl { margin: 0; }
+
+.dcc-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px solid rgba(242, 240, 235, 0.16);
+}
+
+.dcc-row dt {
+  font-size: 9px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute, #8C8A84);
+}
+
+.dcc-row dd {
+  margin: 0;
+  font-size: 11px;
+  line-height: 14px;
+  text-align: right;
+  color: var(--ink, #F2F0EB);
+}
+
+.dcc-in {
+  animation: dcc-in 0.65s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+@keyframes dcc-in {
+  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+}
+
+/* Bottom Controls — borderless, clean minimal arrows */
+.dcc-ctl {
+  position: absolute;
+  right: var(--dcc-pad);
+  bottom: clamp(24px, 3.4cqw, 42px);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dcc-btn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(242, 240, 235, 0.72);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+
+.dcc-btn:hover:not(:disabled) {
+  background: rgba(242, 240, 235, 0.12);
+  color: #fff;
+}
+
+.dcc-btn:active:not(:disabled) { transform: scale(0.92); }
+.dcc-btn:disabled { opacity: 0.24; cursor: default; }
+
+.dcc-count {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  min-width: 56px;
+  text-align: center;
+  color: var(--mute, #8C8A84);
+}
+.dcc-count b { color: var(--ink, #F2F0EB); font-weight: 600; }
+
+.dcc-hint {
+  position: absolute;
+  left: var(--dcc-pad);
+  bottom: clamp(24px, 3.4cqw, 42px);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute, #8C8A84);
+  line-height: 38px;
+}
+
+.dcc-open-btn {
+  border: none;
+  border-radius: 999px;
+  background: rgba(242, 240, 235, 0.1);
+  color: var(--ink, #F2F0EB);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0 18px;
+  height: 36px;
+  line-height: 36px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.14s;
+}
+
+.dcc-open-btn:hover {
+  background: var(--ink, #F2F0EB);
+  color: var(--bg, #070707);
+}
+.dcc-open-btn:active { transform: scale(0.96); }
+
+@container (max-width: 720px) {
+  .dcc-root { --dcc-s: clamp(190px, 60vw, 290px); min-height: 540px; }
+  .dcc-head { top: 76px; width: calc(100% - 40px); }
+  .dcc-dl { display: none; }
+  .dcc-hint span { display: none; }
+  .dcc-stage { top: 55%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dcc-root .dcc-idle { animation: none; }
+  .dcc-in, .dcc-list { animation: none; }
+  .dcc-tilt, .dcc-btn, .dcc-menubtn svg { transition: none; }
+}
